@@ -1,0 +1,1 @@
+This project is version control for Tiza Android Meter Reading Apps
