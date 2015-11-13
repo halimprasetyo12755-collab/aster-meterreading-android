@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_color1"
+    android:padding="10dip"
+    android:orientation="vertical" >
+    
+    <Button
+        android:id="@+id/btnBarcode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/txtScanBarcode"
+        style="@style/btnStyleBeige"
+        android:gravity="fill"
+        android:drawableLeft="@android:drawable/ic_menu_search"
+        android:textStyle="normal" />
+    <Button
+        android:id="@+id/btnNoMeter"
+        android:gravity="fill"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/txtCariMeter"
+        style="@style/btnStyleBeige"
+        android:drawableLeft="@android:drawable/ic_menu_search"
+        android:textStyle="normal" />
+    <Button
+        android:id="@+id/btnPeta"
+        android:gravity="fill"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/txtTampilPeta"
+        style="@style/btnStyleBeige"
+        android:drawableLeft="@android:drawable/ic_menu_mapmode"
+        android:textStyle="normal" />
+    <Button
+        android:id="@+id/btnTambah"
+        android:gravity="fill"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/txtTambah"
+        android:drawableLeft="@android:drawable/ic_menu_add"
+        style="@style/btnStyleBeige"
+        android:textStyle="normal" />
+     <Button
+        android:id="@+id/btnFtRumah"
+        android:gravity="fill"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/txtCariRumah"
+        style="@style/btnStyleBeige"
+        android:drawableLeft="@android:drawable/ic_menu_camera"
+        android:textStyle="normal" />
+</LinearLayout>

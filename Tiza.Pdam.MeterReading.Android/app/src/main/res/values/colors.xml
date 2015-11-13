@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+     <color name="font_menucolor">#FAFAFA</color>
+     <color name="bg_color">#CBD1DF</color>
+     <color name="bg_color1">#ECEBE7</color>
+     <color name="menu_bg_color1">#2C3240</color>
+     <color name="menu_abu_color1">#464C59</color>
+     <color name="menu_blue_color1">#4765A0</color>
+     
+     <color name="menu_orange_color1">#FFBB33</color>
+</resources>

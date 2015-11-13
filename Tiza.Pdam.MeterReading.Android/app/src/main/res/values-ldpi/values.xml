@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="imgWidth">230dip</dimen>
+    <dimen name="imgHeight">180dip</dimen>
+    
+    <dimen name="imgWidthLap">150dip</dimen>
+    <dimen name="imgHeightLap">150dip</dimen>
+</resources>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_color1"
+    android:padding="10dip"
+    android:orientation="vertical" >
+    
+    <ScrollView
+        android:id="@+id/ScrollView1"
+        android:layout_width="match_parent"
+        android:layout_weight="0.91"
+        android:layout_height="0dip" >
+        
+        <LinearLayout
+	        android:layout_width="match_parent"
+	        android:layout_height="wrap_content"     
+	        android:padding="5dip"
+	        android:gravity="center_horizontal"
+	        android:background="@drawable/border1"
+	        android:orientation="vertical" >
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_height="wrap_content" >
+                
+                 <Button
+		            android:id="@+id/btnFotoRumahUlang"
+		            style="@style/btnStyleBeige"
+		            android:layout_width="wrap_content"
+		            android:layout_height="wrap_content"
+		            android:layout_weight="0.5"
+		            android:contentDescription="@string/txtBtnLanjut"
+		            android:text="@string/txtAmbilFoto" />
+                 
+                 <Button
+		            android:id="@+id/btnKoord"
+		            style="@style/btnStyleBeige"
+		            android:layout_width="wrap_content"
+		            android:layout_height="wrap_content"
+		            android:layout_weight="0.5"
+		            android:contentDescription="@string/txtBtnLanjut"
+		            android:text="@string/txtAmbilKoord" />
+            </LinearLayout>
+
+       
+        <ImageView
+            android:id="@+id/imgRumah"
+            android:contentDescription="@string/txtImageView"
+            android:layout_width="@dimen/imgWidth"
+            android:layout_height="@dimen/imgHeight"
+            android:layout_gravity="center"
+            android:src="@drawable/empty1" />
+
+        <EditText
+            android:id="@+id/edtKoordinat"
+            android:layout_width="match_parent"
+            android:layout_height="51dp"
+            android:ems="10"
+            android:background="@drawable/edit_text_style1"
+            android:padding="5dip"
+            android:focusable="false"
+            android:gravity="center"
+            android:hint="@string/txtKoordPlg"
+            android:inputType="numberDecimal" >
+
+            <requestFocus />
+        </EditText>
+
+       
+    </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dip"
+        android:orientation="horizontal" >
+
+        <ImageButton
+            android:id="@+id/btnPrevRumah"
+            style="@style/btnStyleBeige"
+            android:layout_width="50dip"
+            android:layout_height="40dip"
+            android:contentDescription="@string/txtBtnLanjut"
+            android:src="@android:drawable/ic_media_previous" />
+
+        <RelativeLayout
+            android:layout_width="0dip"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:layout_weight="1.00" >
+        
+             <TextView
+               android:id="@+id/txtLog"
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
+               android:textAppearance="?android:attr/textAppearanceSmall" />
+        </RelativeLayout>
+
+        <ImageButton
+            android:id="@+id/bntNextRumah"
+            style="@style/btnStyleBeige"
+            android:layout_width="50dip"
+            android:layout_height="40dip"
+            android:contentDescription="@string/txtBtnLanjut"
+            android:src="@android:drawable/ic_media_next" />
+    </LinearLayout>
+
+</LinearLayout>

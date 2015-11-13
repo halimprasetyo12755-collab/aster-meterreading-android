@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="txtkoordinat_laporan">Koordinat Laporan</string>
+    <string name="txtpelapor_lap">"Pelapor : "</string>
+    <string name="txtfoto_laporan">Foto Laporan</string>
+    <string name="txtno_pelanggan">No. Pelanggan</string>
+    <string name="txtkriteria_laporan">Kriteria Laporan</string>
+    <string name="txtcatatan_laporan">Catatan Laporan</string>
+    <!--<string name="txtNol">0</string>-->
+</resources>

@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" >
+    
+    <PreferenceCategory 
+        android:title="Proses Baca"
+        android:key="pref_key_bacaan_setting">
+    	
+    	<CheckBoxPreference 
+	        android:key="pref_key_foto_rumah" 
+	        android:summary="Konfigurasi Foto Rumah Optional" 
+	        android:defaultValue="true"
+	        android:title="Foto Rumah Optional"/>
+    	
+    	<ListPreference
+	        android:key="pref_key_koordinat"
+	        android:title="Konfigurasi Koordinat"
+	        android:summary="Konfigurasi pengambilan titik koordinat pelanggan"
+	        android:dialogTitle="Setting Koordinat"
+	        android:entries="@array/list_setting_koord"
+	        android:entryValues="@array/list_setting_koord_val"
+	        android:defaultValue="1" />
+    	
+    	<ListPreference
+	        android:key="pref_key_urut_baca"
+	        android:title="Konfigurasi Urutan Baca"
+	        android:summary="Konfigurasi Urutan Pembacaan"
+	        android:dialogTitle="Urutan Baca"
+	        android:entries="@array/list_setting_urut"
+	        android:entryValues="@array/list_setting_urut_val"
+	        android:defaultValue="1" />
+    	  	
+    </PreferenceCategory>
+    
+    <PreferenceCategory 
+        android:title="Pengambilan Foto"
+        android:key="pref_key_foto_setting">
+    	
+       	<EditTextPreference 
+    	    android:dialogTitle="Masukan Lokasi Foto" 
+    	    android:positiveButtonText="Ok" 
+    	    android:enabled="false"
+    	    android:key="pref_key_lokasi_foto" 
+    	    android:title="Lokasi Foto"
+    	    android:summary="Konfigurasi lokasi penyimpanan foto"/>
+       	
+       	<CheckBoxPreference 
+	        android:key="pref_key_compress" 
+	        android:summary="Kompres Foto Meter dan Rumah"
+	        android:defaultValue="true"
+	        android:title="Kompres Foto" />
+       	
+       	<PreferenceScreen 
+    	    android:key="button_compress_setting"
+        	android:title="Konfigurasi Compress"
+        	android:dependency="pref_key_compress"
+        	android:persistent="false">
+        	
+       	    <PreferenceCategory 
+		        android:title="Compress Foto"
+		        android:key="pref_key_foto_compress_setting">
+		        
+        		<EditTextPreference 
+		    	    android:dialogTitle="Panjang Gambar" 
+		    	    android:positiveButtonText="Ok" 
+		    	    android:dependency="pref_key_compress"
+		    	    android:key="pref_key_panjang_foto" 
+		    	    android:title="Panjang Gambar"
+		    	    android:defaultValue="640"
+		    	    android:summary="Konfigurasi panjang gambar yang di compress (pixel)"/>
+		       	
+		       	<EditTextPreference 
+		    	    android:dialogTitle="Tinggi Foto" 
+		    	    android:positiveButtonText="Ok" 
+		    	    android:dependency="pref_key_compress"
+		    	    android:key="pref_key_tinggi_foto" 
+		    	    android:title="Tinggi Gambar"
+		    	    android:defaultValue="480"
+		    	    android:summary="Konfigurasi tinggi gambar yang di compress (pixel)"/>
+		       	
+		       	<EditTextPreference 
+		    	    android:dialogTitle="Kualitas Foto" 
+		    	    android:positiveButtonText="Ok" 
+		    	    android:dependency="pref_key_compress"
+		    	    android:key="pref_key_quality_foto" 
+		    	    android:title="Kualitas Foto"
+		    	    android:defaultValue="70"
+		    	    android:summary="Konfigurasi kualitas compress foto (0-100)"/>
+       	   	</PreferenceCategory>
+        	
+       	</PreferenceScreen>
+       	
+        
+    </PreferenceCategory>
+    
+    <PreferenceCategory 
+        android:title="Jaringan"
+        android:key="pref_key_network_setting">
+       	
+        <PreferenceScreen 
+    	    android:key="button_network_setting"
+        	android:title="Konfigurasi Jaringan"
+        	android:persistent="false">
+
+             <PreferenceCategory 
+		        android:title="Jaringan"
+		        android:key="pref_key_network_sub_setting">
+		       	
+		       	<EditTextPreference 
+		    	    android:dialogTitle="Masukan IP Public" 
+		    	    android:positiveButtonText="Ok" 
+		    	    android:key="pref_key_ip_internet" 
+		    	    android:title="IP Internet"
+		    	    android:enabled="true"
+		    	    android:summary="IP Internet untuk mengirim data via Internet"
+		    	    android:defaultValue="tizacloud1.cloudapp.net"/>
+
+		    	
+		    	<EditTextPreference 
+		    	    android:dialogTitle="Masukan Port Internet" 
+		    	    android:positiveButtonText="Ok" 
+		    	    android:key="pref_key_port_ip_internet" 
+		    	    android:title="Port IP Internet"
+		    	    android:summary="Port IP Internet untuk mengirim data via Internet"
+		    	    android:defaultValue="6446"/>
+		    	
+		    	<EditTextPreference 
+		    	    android:dialogTitle="Masukan IP Local" 
+		    	    android:positiveButtonText="Ok" 
+		    	    android:key="pref_key_ip_local" 
+		    	    android:title="IP Local"
+		    	    android:summary="IP Local untuk mengirim data via jaringan local"
+		    	    android:defaultValue="192.168.10.15"/>
+		    	
+		    	<EditTextPreference 
+		    	    android:dialogTitle="Masukan Port Local" 
+		    	    android:positiveButtonText="Ok" 
+		    	    android:key="pref_key_port_ip_local" 
+		    	    android:title="Port IP Local"
+		    	    android:summary="Port IP Local untuk mengirim data via jaringan local"
+		    	    android:defaultValue="6446"/>
+            </PreferenceCategory>
+            	    
+    	    
+    	</PreferenceScreen>
+    	
+        <CheckBoxPreference 
+	        android:key="pref_key_use_ftp" 
+	        android:summary="Gunakan FTP untuk pengiriman data foto hasil bacaan" 
+	        android:defaultValue="true"
+	        android:title="FTP Transfer Mode"/>
+        
+        <PreferenceScreen 
+    	    android:key="button_network_ftp_setting"
+        	android:title="Konfigurasi FTP"
+        	android:dependency="pref_key_use_ftp"
+        	android:persistent="false">
+	    	
+            <PreferenceCategory 
+		        android:title="FTP Network"
+		        android:key="pref_key_network_ftp_setting">
+        
+	            <EditTextPreference 
+		    	    android:dialogTitle="Masukan IP Public FTP" 
+		    	    android:positiveButtonText="Ok" 
+		    	    android:key="pref_key_ip_internet_ftp" 
+		    	    android:title="IP Internet FTP"
+		    	    android:enabled="true"
+		    	    android:summary="IP Internet FTP untuk mengirim foto via Internet"
+                    android:defaultValue="103.229.162.3"/> -->
+
+		    	<EditTextPreference 
+		    	    android:dialogTitle="Masukan Port Internet FTP" 
+		    	    android:positiveButtonText="Ok" 
+		    	    android:key="pref_key_port_ip_internet_ftp" 
+		    	    android:title="Port IP Internet FTP"
+		    	    android:summary="Port IP Internet FTP untuk mengirim foto via Internet"
+		    	    android:defaultValue="21"/>
+		    	
+		    	<EditTextPreference 
+		    	    android:dialogTitle="Masukan IP Local FTP"  
+		    	    android:positiveButtonText="Ok" 
+		    	    android:key="pref_key_ip_local_ftp" 
+		    	    android:title="IP Local FTP"
+		    	    android:summary="IP Local untuk mengirim foto via jaringan local"
+		    	    android:defaultValue="192.168.10.6"/>
+		    	
+		    	<EditTextPreference 
+		    	    android:dialogTitle="Masukan Port Local FTP" 
+		    	    android:positiveButtonText="Ok" 
+		    	    android:key="pref_key_port_ip_local_ftp" 
+		    	    android:title="Port IP Local FTP"
+		    	    android:summary="Port IP Local FTP untuk mengirim foto via jaringan local"
+		    	    android:defaultValue="21"/>	  
+		    	      
+	    	 </PreferenceCategory>
+	    	 
+            <PreferenceCategory 
+		        android:title="FTP Account"
+		        android:key="pref_key_network_ftp_user_setting">
+		    	
+                <EditTextPreference 
+		    	    android:dialogTitle="Masukan Username FTP" 
+		    	    android:positiveButtonText="Ok" 
+		    	    android:key="pref_key_username_ftp" 
+		    	    android:title="Username FTP"
+		    	    android:summary="Username untuk masuk ke FTP" android:defaultValue="cater"/>
+                
+                <EditTextPreference 
+		    	    android:dialogTitle="Masukan Password FTP" 
+		    	    android:positiveButtonText="Ok" 
+		    	    android:key="pref_key_password_ftp" 
+		    	    android:title="Password FTP"
+		    	    android:summary="Password untuk masuk ke FTP" android:defaultValue="password.2"/>
+                
+             </PreferenceCategory>
+            	
+        </PreferenceScreen>
+
+        <CheckBoxPreference 
+	        android:key="pref_key_sync_otomatis" 
+	        android:summary="Pengiriman data otomatis tiap interval waktu" 
+	        android:defaultValue="true"
+	        android:title="Pengiriman data otomatis"/>
+        
+    	<EditTextPreference 
+    	    android:dialogTitle="Interval Pengiriman Data" 
+    	    android:positiveButtonText="Ok" 
+    	    android:key="pref_key_interval" 
+    	    android:dependency="pref_key_sync_otomatis"
+    	    android:title="Interval Pengiriman Data"
+    	    android:summary="Interval Pengiriman Data Bacaan ke Server (per menit)"
+    	    android:defaultValue="10"/>
+    </PreferenceCategory>
+    
+    <PreferenceCategory 
+        android:title="Printer"
+        android:key="pref_key_printer_setting">
+    	
+        <CheckBoxPreference 
+	        android:key="pref_key_print_otomatis" 
+	        android:summary="Otomatis memprint rekening pada saat proses baca meter" 
+	        android:defaultValue="false"
+	        android:title="Print Otomatis"/>
+        
+        <EditTextPreference 
+    	    android:dialogTitle="Nama Printer Bluetooth" 
+    	    android:positiveButtonText="Ok" 
+    	    android:key="pref_key_printer" 
+    	    android:title="Nama Printer Bluetooth"
+    	    android:summary="Nama Printer Bluetooth yang digunakan"
+    	    android:defaultValue="PRINTER"/>
+    </PreferenceCategory>
+    
+
+</PreferenceScreen>

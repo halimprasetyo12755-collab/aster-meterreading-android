@@ -1,0 +1,226 @@
+package com.tiza.pdam.meterreading;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import org.json.JSONObject;
+import android.accounts.Account;
+import android.app.AlertDialog;
+import android.app.ProgressDialog;
+import android.app.AlertDialog.Builder;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.graphics.drawable.GradientDrawable;
+import android.os.AsyncTask;
+import android.os.Bundle;
+import android.view.View;
+import android.view.View.OnClickListener;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+import com.actionbarsherlock.app.SherlockActivity;
+import com.tiza.pdam.meterreading.common.AccountHelper;
+import com.tiza.pdam.meterreading.common.DialogHelper;
+import com.tiza.pdam.meterreading.database.Db_Helper;
+
+public class Login_Activity extends SherlockActivity {
+	
+	private EditText editTextUname;
+	private EditText editTextPwd;
+	private Button buttonLogin;
+	private String Koneksi = "internet";
+	private ProgressDialog pd;
+	private AccountHelper accHelper;
+	
+	@Override
+	public void onCreate(Bundle savedInstanceState) {
+		setTheme(R.style.Theme_Sherlock_Light_DarkActionBar);
+		super.onCreate(savedInstanceState);
+		setContentView(R.layout.layout_login);
+		
+		accHelper = new AccountHelper(this);
+		GradientDrawable bg = (GradientDrawable) getResources().getDrawable(R.drawable.actionbar_gradient);
+        getSupportActionBar().setBackgroundDrawable(bg);
+        
+        editTextUname = (EditText) this.findViewById(R.id.editTextKode);
+		editTextPwd = (EditText) this.findViewById(R.id.editTextNama);
+		buttonLogin = (Button) this.findViewById(R.id.buttonLogin);
+		
+		buttonLogin.setOnClickListener(new OnClickListener(){
+
+			public void onClick(View arg0) {
+				Builder pilih = new Builder(Login_Activity.this);
+		    	pilih.setTitle("Pilihan Koneksi");
+		    	pilih.setItems(new String[] {"Internet", "Local" } , new DialogInterface.OnClickListener() {
+		            public void onClick(DialogInterface dialog, int which) {
+		                switch(which){
+		                case 0:
+		                	Koneksi = "internet";
+		                	new GetAsyncCariUser().execute(editTextUname.getText().toString(), editTextPwd.getText().toString());
+		                	break;
+		                case 1:
+		                	Koneksi = "lokal";
+		                	new GetAsyncCariUser().execute(editTextUname.getText().toString(), editTextPwd.getText().toString());
+		                	break;
+		                }
+		            }
+		    	});   
+		    	AlertDialog dialog = pilih.create();
+			    dialog.show();
+			}
+			
+		});
+	}
+	
+	private String getPesan(String cjson){
+		try{
+			JSONObject c= new JSONObject(cjson);
+			String pesan = c.getString("pesan");
+			if(pesan.equals("ok")){
+				return "ok";
+			}else{
+				return "gagal";
+			}
+		}catch(Exception ex){
+			return "gagal";
+		}
+		
+	}
+	
+	private void showProgress() {
+		pd = new ProgressDialog(this);
+        pd.setTitle("Processing...");
+        pd.setMessage("Checking User...");
+        pd.setCancelable(false);
+        pd.setIndeterminate(true);
+        pd.show();
+	}
+	
+	private String getKeterangan(String cjson){
+		try{
+			JSONObject c= new JSONObject(cjson);
+			String pesan = c.getString("keterangan");
+			return pesan;
+		}catch(Exception ex){
+			return "";
+		}
+		
+	}
+	
+	private String getUser(String username, String password) throws IOException {
+		InputStream is = null;
+		String Ip_Address = "";
+		if(Koneksi.equals("internet")){
+			Ip_Address = "tizacloud1.cloudapp.net";
+//			Ip_Address = "103.229.162.11";
+		}else{
+			Ip_Address = "192.168.10.15";
+		}
+		try {	        
+			URL url = new URL("http://"+Ip_Address+":6446/meter_read/cek_user_pm.php?aksi=login&username="+username+"&password="+password);
+	        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+	        conn.setReadTimeout(60 * 1000); //60 Detik
+	        conn.setConnectTimeout(60 * 1000); //60 Detik
+	        conn.setRequestMethod("GET");
+	        conn.setDoInput(true);
+	        conn.connect();
+	        is = conn.getInputStream();
+	        
+	        BufferedReader inputReader = new BufferedReader(new InputStreamReader(is));
+	        String inputString;
+    	    StringBuffer stringBuffer = new StringBuffer();                
+    	    while ((inputString = inputReader.readLine()) != null) {
+    	        stringBuffer.append(inputString);
+    	    } 
+    	    return stringBuffer.toString();
+	    }
+		finally
+		{
+	        if (is != null) 
+	        {
+	            is.close();
+	        } 
+	    }
+	}
+	
+	private void doLogin(String Pm, String Nama, String Pwd, String Tipe){
+		//DeleteAll();
+		Account acc = accHelper.CreateSyncAccount(Login_Activity.this,Pm,Pwd);
+		if(acc != null){
+			Db_Helper dbHelp = new Db_Helper(this);
+			try{
+				dbHelp.open();
+				dbHelp.insertPm(editTextUname.getText().toString(), Nama, Pm, "-", "-");
+				//dbHelp.InsertReader(Pm, Nama,Tipe);
+			}catch(Exception ex){
+				DialogHelper.ShowDialog("ERROR", ex.toString(), this);
+			}finally{
+				dbHelp.close();
+				Intent intent = new Intent(Login_Activity.this, MainActivity.class);
+	        	startActivity(intent);
+	        	finish();
+			}
+		}
+	}
+	
+	private class GetAsyncCariUser extends AsyncTask<String, Void, String> {
+
+		@Override
+		protected void onPreExecute()
+		{
+			showProgress();
+		}
+		
+		@Override
+		protected String doInBackground(String... params) {			
+			try {
+				return getUser(params[0],params[1]);
+            } catch (IOException e) {
+                return "Error";
+            }
+		}
+		
+		@Override
+        protected void onPostExecute(String result) {
+			pd.dismiss();
+			if(result=="Error"){
+				Builder builder = new Builder(Login_Activity.this);
+			    builder.setMessage("Server Tidak Merespon");
+			    builder.setCancelable(true);
+			    builder.setPositiveButton("OK", null);
+			    AlertDialog dialog = builder.create();
+			    dialog.show();
+			}
+			else
+			{
+				final String dataPackage = result;
+				String pesan = getPesan(dataPackage);
+				if(pesan.equals("ok")){
+					runOnUiThread(new Runnable() {
+		                public void run() {	                	
+							try {
+								JSONObject c = new JSONObject(dataPackage);
+								final String Kode = c.getString("pm");
+			        			final String Nama = c.getString("nama");
+			        			final String Admin = c.getString("tipe");
+			        			doLogin(Kode,Nama,"",Admin);
+							} catch (Exception e) {
+								Toast.makeText(Login_Activity.this, e.toString(), Toast.LENGTH_LONG).show();
+							}
+		                }
+					});
+				}else{
+					Builder builder = new Builder(Login_Activity.this);
+				    builder.setMessage(getKeterangan(dataPackage));
+				    builder.setCancelable(true);
+				    builder.setPositiveButton("OK", null);
+				    AlertDialog dialog = builder.create();
+				    dialog.show();
+				}
+			}
+		}		
+	}
+}

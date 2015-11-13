@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="filter_dft" lang="en">
+        <item>Idlgn</item>
+        <item>Nama</item>
+        <item>Stray</item>
+    </string-array>
+    
+    <string-array name="kritLaporan" lang="en">
+        <item>IC - Pencurian Air (Illegal Connection)</item>
+        <item>IU - Pencurian Air (Illegal Use)</item>
+        <item>PK - Perubahan Klasifikasi</item>
+        <item>BC - Laporan Kebocoran</item>
+    </string-array>
+    
+    <string-array name="aksi_more" lang="en">
+        <item>SCAN BARCODE</item>
+        <item>PELANGGAN DARI NO.METER</item>
+        <item>TAMPILKAN DI PETA</item>
+    </string-array>
+    
+    <string-array name="jenis_foto" lang="en">
+        <item>SURVEY GTECH</item>
+        <item>HASIL BACA METER</item>
+        <item>HASIL CEK ULANG</item>
+    </string-array>
+    
+     <string-array name="list_setup" lang="en">
+        <item>Setup Tarif</item>
+        <item>Setup Catatan</item>
+    </string-array>
+    
+    <string-array name="list_setting_koord" lang="en">
+        <item>Normal</item>
+        <item>Fast</item>
+    </string-array>
+    
+    <string-array name="list_setting_koord_val" lang="en">
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    
+    <string-array name="list_setting_urut" lang="en">
+        <item>Foto Meter Duluan</item>
+        <item>Foto Rumah Duluan</item>
+    </string-array>
+    
+    <string-array name="list_setting_urut_val" lang="en">
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    
+    <string-array name="download_array">
+        <item>Data Baca Meter</item>
+        <item>Data Cek Ulang</item>
+        <item>Data Potensial</item>
+    </string-array>
+    
+     <string-array name="list_bulan">
+        <item>Januari</item>
+        <item>Februari</item>
+        <item>Maret</item>
+        <item>April</item>
+        <item>Mei</item>
+        <item>Juni</item>
+        <item>Juli</item>
+        <item>Agustus</item>
+        <item>September</item>
+        <item>Oktober</item>
+        <item>Nopember</item>
+        <item>Desember</item>
+    </string-array>
+    
+    <string-array name="list_progress1">
+        <item>Baca Meter</item>
+        <item>Cek Ulang</item>
+        <item>Potensial</item>
+    </string-array>
+    
+    <string-array name="upload_krit">
+        <item>Semua</item>
+        <item>Per RBM</item>
+    </string-array>
+    
+</resources>

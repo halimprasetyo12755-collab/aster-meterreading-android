@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_color1"
+    android:padding="5dip" >
+    
+    <ScrollView
+        android:id="@+id/ScrollView1"
+        android:layout_width="match_parent"
+        android:layout_height="0dip"
+        android:layout_marginBottom="5dip"
+        android:layout_weight="1.0"
+        android:background="@drawable/border1"
+        android:padding="5dip" >
+	    
+        <LinearLayout
+	        android:layout_width="match_parent"
+	        android:layout_height="wrap_content"
+	        android:orientation="vertical" >
+	        
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dip"
+                android:layout_weight="1.09"
+                android:orientation="vertical" >
+
+            <TextView
+		        android:layout_width="wrap_content"
+		        android:layout_height="wrap_content"
+		        android:text="@string/txtkriteria_laporan"
+		        android:textAppearance="?android:attr/textAppearanceMedium" />
+            <Spinner
+                android:id="@+id/spinKrit"
+                android:layout_width="match_parent"
+                android:entries="@array/kritLaporan"
+                android:layout_height="wrap_content" />
+            <TextView
+		        android:layout_width="wrap_content"
+		        android:layout_height="wrap_content"
+		        android:text="@string/txtno_pelanggan"
+		        android:textAppearance="?android:attr/textAppearanceMedium" />
+            <EditText
+	             android:id="@+id/edIdlgn"
+	             android:layout_width="match_parent"
+	             android:layout_height="wrap_content"
+	             android:ems="10"
+	             android:hint="@string/masukan_no_pelanggan"
+	             android:inputType="number"
+	             android:maxLength="7" >
+	
+	             <requestFocus />
+	         </EditText>
+	         
+            <TextView
+		        android:layout_width="wrap_content"
+		        android:layout_height="wrap_content"
+		        android:text="Koordinat"
+		        android:textAppearance="?android:attr/textAppearanceMedium" />
+            <EditText
+	             android:id="@+id/edKoord"
+	             android:layout_width="match_parent"
+	             android:layout_height="wrap_content"
+	             android:clickable="false"
+	             android:ems="10"
+	             android:hint="@string/txtkoordinat_laporan" >
+
+	         </EditText>
+	         
+            <TextView
+		        android:layout_width="wrap_content"
+		        android:layout_height="wrap_content"
+		        android:text="Catatan"
+		        android:textAppearance="?android:attr/textAppearanceMedium" />
+            <EditText
+	             android:id="@+id/edCatatan"
+	             android:layout_width="match_parent"
+	             android:layout_height="wrap_content"
+	             android:ems="10"
+	             android:hint="@string/txtcatatan_laporan" >
+
+	         </EditText>
+	         
+            
+			</LinearLayout>
+			
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="5dip" >
+
+	            <ImageView
+	                android:id="@+id/imgLaporan"
+	                android:contentDescription="@string/txtfoto_laporan"
+	                android:layout_width="@dimen/imgWidthLap"
+	                android:layout_height="@dimen/imgHeightLap"
+	                android:src="@drawable/empty_gallery" />
+            </LinearLayout>
+            <TextView
+		        android:layout_width="wrap_content"
+		        android:id="@+id/txtFileFoto"
+		        android:layout_height="wrap_content"
+		        android:textAppearance="?android:attr/textAppearanceMedium" />
+            <TextView
+		        android:layout_width="wrap_content"
+		        android:id="@+id/txtpelapor"
+		        android:layout_height="wrap_content"
+		        android:text="@string/txtpelapor_lap"
+		        android:textAppearance="?android:attr/textAppearanceMedium" />
+            
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="right"
+        android:orientation="horizontal" >
+
+        <ImageButton
+            android:id="@+id/btnKoord"
+            style="@style/btnStyleBeige"
+            android:layout_width="50dip"
+            android:layout_height="40dip"
+            android:contentDescription="@string/txtBtnLanjut"
+            android:src="@android:drawable/ic_menu_mylocation" />
+        
+		<ImageButton
+            android:id="@+id/btnFoto"
+            style="@style/btnStyleBeige"
+            android:layout_width="50dip"
+            android:layout_height="40dip"
+            android:contentDescription="@string/txtBtnLanjut"
+            android:src="@android:drawable/ic_menu_camera" />
+		
+        <ImageButton
+            android:id="@+id/btnSimpan"
+            style="@style/btnStyleBeige"
+            android:layout_width="50dip"
+            android:layout_height="40dip"
+            android:contentDescription="@string/txtBtnLanjut"
+            android:src="@android:drawable/ic_menu_save" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_color1"
+    android:orientation="vertical" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dip"
+        android:background="@drawable/actionbar_gradient"
+        android:orientation="vertical" >
+        
+        <TextView
+	        android:id="@+id/textView1"
+	        android:layout_width="wrap_content"
+	        android:layout_height="wrap_content"
+	        android:textColor="@color/font_menucolor"
+	        android:text="@string/txtMasterTitle"
+	        android:textAppearance="?android:attr/textAppearanceMedium" />
+    </LinearLayout>
+
+    
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dip"
+        android:orientation="vertical" >
+        
+        <TextView
+	   	    android:id="@+id/textView4"
+	   	    android:layout_width="wrap_content"
+	   	    android:layout_height="wrap_content"
+	   	    android:text="@string/txtJnsSetup"
+	   	    android:textAppearance="?android:attr/textAppearanceMedium" />
+	
+	   	<Spinner
+	   	    android:id="@+id/spinSetup"
+	   	    android:entries="@array/list_setup"
+	   	    android:layout_width="match_parent"
+	   	    android:layout_height="wrap_content" />
+	
+	   	<Button
+	   	    android:id="@+id/btnDownloadMaster"
+	   	    android:layout_width="wrap_content"
+	   	    android:layout_height="40dip"
+            style="@style/btnStyleBeige"
+	   	    android:drawableLeft="@android:drawable/ic_menu_search"
+	   	    android:text="@string/txtDownloadBeban" />
+	   	
+    </LinearLayout>
+	
+</LinearLayout>
