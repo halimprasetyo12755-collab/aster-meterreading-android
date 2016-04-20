@@ -59,13 +59,6 @@
             android:text="@string/txtJdlStatistik"
             android:textAppearance="?android:attr/textAppearanceMedium" />
 
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="60dp"
-            android:id="@+id/imageView2"
-            android:src="@drawable/tiza"
-            android:layout_gravity="center_horizontal|bottom" />
-
     </LinearLayout>
 
     <LinearLayout
