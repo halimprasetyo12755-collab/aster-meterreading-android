@@ -25,6 +25,8 @@ import com.actionbarsherlock.app.SherlockActivity;
 import com.tiza.pdam.meterreading.common.AccountHelper;
 import com.tiza.pdam.meterreading.common.DialogHelper;
 import com.tiza.pdam.meterreading.database.Db_Helper;
+import android.view.Window;
+
 
 public class Login_Activity extends SherlockActivity {
 	
@@ -39,11 +41,12 @@ public class Login_Activity extends SherlockActivity {
 	public void onCreate(Bundle savedInstanceState) {
 		setTheme(R.style.Theme_Sherlock_Light_DarkActionBar);
 		super.onCreate(savedInstanceState);
+		this.requestWindowFeature(Window.FEATURE_NO_TITLE);
 		setContentView(R.layout.layout_login);
 		
 		accHelper = new AccountHelper(this);
-		GradientDrawable bg = (GradientDrawable) getResources().getDrawable(R.drawable.actionbar_gradient);
-        getSupportActionBar().setBackgroundDrawable(bg);
+		//GradientDrawable bg = (GradientDrawable) getResources().getDrawable(R.drawable.actionbar_gradient);
+        //getSupportActionBar().setBackgroundDrawable(bg);
         
         editTextUname = (EditText) this.findViewById(R.id.editTextKode);
 		editTextPwd = (EditText) this.findViewById(R.id.editTextNama);
@@ -114,13 +117,14 @@ public class Login_Activity extends SherlockActivity {
 		InputStream is = null;
 		String Ip_Address = "";
 		if(Koneksi.equals("internet")){
-			Ip_Address = "tizacloud1.cloudapp.net";
+			//Ip_Address = "tiza-solution.ddns.net";
 //			Ip_Address = "103.229.162.11";
+			Ip_Address = "180.246.110.254";
 		}else{
-			Ip_Address = "192.168.10.15";
+			Ip_Address = "192.168.254.2";
 		}
 		try {	        
-			URL url = new URL("http://"+Ip_Address+":6446/meter_read/cek_user_pm.php?aksi=login&username="+username+"&password="+password);
+			URL url = new URL("http://"+Ip_Address+":6446/klaten/cek_user_pm.php?aksi=login&username="+username+"&password="+password);
 	        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
 	        conn.setReadTimeout(60 * 1000); //60 Detik
 	        conn.setConnectTimeout(60 * 1000); //60 Detik

@@ -226,7 +226,7 @@ public class Menu_Bacameter extends Fragment {
 				
 				if(edIdlgn.getText().length() > 0){
 					
-					if(edIdlgn.getText().length() < 6){
+					if(edIdlgn.getText().length() < 10){
 						DialogHelper.ShowDialog("ERROR_IDLGN", "No Pelanggan Tidak Valid", getActivity());
 					}else{
 						String[] cekSetup = cekSetup();
@@ -378,7 +378,7 @@ public class Menu_Bacameter extends Fragment {
 		public void onTextChanged(CharSequence arg0, int arg1, int arg2,
 				int arg3) {
 			// TODO Auto-generated method stub
-			if(edIdlgn.length()>=6){
+			if(edIdlgn.length()>=9){
 				searchCustomer();
 			}
 		}

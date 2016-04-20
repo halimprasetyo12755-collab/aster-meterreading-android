@@ -17,8 +17,7 @@
              android:layout_weight="0.98"
              android:ems="10"
              android:hint="@string/masukan_no_pelanggan"
-             android:inputType="number"
-             android:maxLength="7" >
+             android:inputType="number">
 
              <requestFocus />
          </EditText>

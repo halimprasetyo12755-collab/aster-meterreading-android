@@ -64,6 +64,8 @@ public class SettingHelper {
 		return sharedPref.getString("pref_key_ip_local", "");
 	}
 
+	public String getWebFolder() { return sharedPref.getString("pref_key_web_folder",""); }
+
 	public String getPortPublic() {
 		return sharedPref.getString("pref_key_port_ip_internet", "");
 	}

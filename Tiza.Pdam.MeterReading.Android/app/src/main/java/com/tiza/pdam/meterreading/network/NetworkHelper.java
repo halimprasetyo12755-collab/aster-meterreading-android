@@ -23,8 +23,8 @@ public class NetworkHelper {
 	public String data;
 	public int KritDownload;
 	private SettingHelper settingHelper;
-	private String IpAddr,Port;
-	private String WebFolder = "meter_read";
+	private String IpAddr,Port,WebFolder;
+
 	private boolean delBacaan;
 	
 	public NetworkHelper(Context context, Fragment fragment){
@@ -46,6 +46,7 @@ public class NetworkHelper {
 	           public void onClick(DialogInterface dialog, int id) {
 	        	   IpAddr = settingHelper.getIpPublic();
 	        	   Port = settingHelper.getPortPublic();
+				   WebFolder = settingHelper.getWebFolder();
 	        	   StartSyncData(Address);
 	           }
 	       })
@@ -53,6 +54,7 @@ public class NetworkHelper {
 	           public void onClick(DialogInterface dialog, int id) {
 	        	   IpAddr = settingHelper.getIpLocal();
 	        	   Port = settingHelper.getPortLocal();
+				   WebFolder = settingHelper.getWebFolder();
 	        	   StartSyncData(Address);
 	           }
 	       });

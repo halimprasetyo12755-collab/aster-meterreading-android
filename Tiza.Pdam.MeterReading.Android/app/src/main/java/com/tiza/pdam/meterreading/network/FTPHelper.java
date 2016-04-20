@@ -44,18 +44,20 @@ public class FTPHelper {
 	           if(!mFTPClient.changeWorkingDirectory(cFolderIdlgn)){
 	        	   val[0] = "0";
 		     	   val[1] = "Folder " + cFolderIdlgn + " Tidak bisa di akses.";
-	           }
+	           } else {
 	           
-	           FileInputStream srcFileStream = new FileInputStream(Path);
-	           
-	           if(!mFTPClient.storeFile(NmFile, srcFileStream)){  
-	        	   val[0] = "0";
-	        	   val[1] = "Gagal Store File "+NmFile+" ke FTP";
-	           }else{
-	        	   val[0] = "1";
-	        	   val[1] = "Foto berhasil di kirim";
-	           }
-	           srcFileStream.close();  
+				   FileInputStream srcFileStream = new FileInputStream(Path);
+
+				   if(!mFTPClient.storeFile(NmFile, srcFileStream)){
+					   val[0] = "0";
+					   val[1] = "Gagal Store File "+NmFile+" ke FTP";
+				   }else{
+					   val[0] = "1";
+					   val[1] = "Foto berhasil di kirim";
+				   }
+				   srcFileStream.close();
+			   }
+
 		    }  
 			mFTPClient.logout();  
 		    mFTPClient.disconnect();  
