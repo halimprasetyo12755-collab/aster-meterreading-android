@@ -378,11 +378,14 @@ public class Menu_Bacameter extends Fragment {
 		public void onTextChanged(CharSequence arg0, int arg1, int arg2,
 				int arg3) {
 			// TODO Auto-generated method stub
-			if(edIdlgn.length()>=9){
+			if (edIdlgn.length() >= 10) {
 				searchCustomer();
 			}
+
 		}
     };
+
+
 	
     public void setCustomerSearch(String Idlgn){
     	//Toast.makeText(getActivity(), "OK "+Idlgn, Toast.LENGTH_LONG).show();
