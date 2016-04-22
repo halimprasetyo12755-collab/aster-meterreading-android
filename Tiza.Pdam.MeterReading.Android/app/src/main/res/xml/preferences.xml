@@ -112,7 +112,7 @@
 					android:title="IP Internet"
 					android:enabled="true"
 					android:summary="IP Internet untuk mengirim data via Internet"
-					android:defaultValue="180.246.110.254"/>
+					android:defaultValue="36.82.105.84"/>
 
 
 				<EditTextPreference
@@ -129,7 +129,7 @@
 					android:key="pref_key_ip_local"
 					android:title="IP Local"
 					android:summary="IP Local untuk mengirim data via jaringan local"
-					android:defaultValue="192.168.254.2"/>
+					android:defaultValue="192.168.1.3"/>
 
 				<EditTextPreference
 					android:dialogTitle="Masukan Port Local"
@@ -146,7 +146,7 @@
 				android:key="pref_key_web_folder"
 				android:title="Web Folder"
 				android:summary="Masukan nama web folder tempat lokasi web services"
-				android:defaultValue="klaten"/>
+				android:defaultValue="boyolali"/>
 
 		</PreferenceScreen>
 
@@ -173,7 +173,7 @@
 					android:title="IP Internet FTP"
 					android:enabled="true"
 					android:summary="IP Internet FTP untuk mengirim foto via Internet"
-					android:defaultValue="180.246.110.254"/> -->
+					android:defaultValue="36.82.105.84"/> -->
 
 				<EditTextPreference
 					android:dialogTitle="Masukan Port Internet FTP"
@@ -181,7 +181,7 @@
 					android:key="pref_key_port_ip_internet_ftp"
 					android:title="Port IP Internet FTP"
 					android:summary="Port IP Internet FTP untuk mengirim foto via Internet"
-					android:defaultValue="21"/>
+					android:defaultValue="9021"/>
 
 				<EditTextPreference
 					android:dialogTitle="Masukan IP Local FTP"
@@ -189,7 +189,7 @@
 					android:key="pref_key_ip_local_ftp"
 					android:title="IP Local FTP"
 					android:summary="IP Local untuk mengirim foto via jaringan local"
-					android:defaultValue="192.168.254.2"/>
+					android:defaultValue="192.168.1.3"/>
 
 				<EditTextPreference
 					android:dialogTitle="Masukan Port Local FTP"
@@ -197,7 +197,7 @@
 					android:key="pref_key_port_ip_local_ftp"
 					android:title="Port IP Local FTP"
 					android:summary="Port IP Local FTP untuk mengirim foto via jaringan local"
-					android:defaultValue="21"/>
+					android:defaultValue="9021"/>
 
 
 

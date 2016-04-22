@@ -118,10 +118,10 @@ public class Login_Activity extends SherlockActivity {
 		String Ip_Address = "";
 		if(Koneksi.equals("internet")){
 			//Ip_Address = "tiza-solution.ddns.net";
-//			Ip_Address = "103.229.162.11";
-			Ip_Address = "180.246.110.254";
+			//Ip_Address = "103.229.162.11";
+			Ip_Address = "36.82.105.84";
 		}else{
-			Ip_Address = "192.168.254.2";
+			Ip_Address = "192.168.1.3";
 		}
 		try {	        
 			URL url = new URL("http://"+Ip_Address+":6446/klaten/cek_user_pm.php?aksi=login&username="+username+"&password="+password);
