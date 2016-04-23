@@ -28,7 +28,7 @@
 		android:layout_height="wrap_content"
 		android:layout_marginBottom="16dp"
 		android:textColor="#ffffff"
-		android:textColorHint="@color/abs__background_holo_light" />
+		android:textColorHint="#ffffff" />
 
 	<EditText
 		android:id="@+id/editTextNama"
@@ -38,7 +38,7 @@
 		android:inputType="textPassword"
 		android:maxLines="1"
 		android:typeface="normal"
-		android:textColorHint="@color/abs__background_holo_light"
+		android:textColorHint="#ffffff"
 		android:layout_marginBottom="32dp"
 		android:textColor="#ffffff" />
 

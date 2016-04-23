@@ -124,7 +124,7 @@ public class Login_Activity extends SherlockActivity {
 			Ip_Address = "192.168.1.3";
 		}
 		try {	        
-			URL url = new URL("http://"+Ip_Address+":6446/klaten/cek_user_pm.php?aksi=login&username="+username+"&password="+password);
+			URL url = new URL("http://"+Ip_Address+":6446/boyolali/cek_user_pm.php?aksi=login&username="+username+"&password="+password);
 	        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
 	        conn.setReadTimeout(60 * 1000); //60 Detik
 	        conn.setConnectTimeout(60 * 1000); //60 Detik
