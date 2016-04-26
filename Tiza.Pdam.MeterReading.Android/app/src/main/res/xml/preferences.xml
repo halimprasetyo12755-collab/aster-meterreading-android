@@ -5,6 +5,14 @@
 		android:title="Proses Baca"
 		android:key="pref_key_bacaan_setting">
 
+		<EditTextPreference
+			android:dialogTitle="Digit ID Pelanggan"
+			android:positiveButtonText="Ok"
+			android:key="pref_digit_pelanggan"
+			android:title="Digit ID Pelanggan"
+			android:summary="Jumlah Digit Id Pelanggan"
+			android:defaultValue="8"/>
+
 		<CheckBoxPreference
 			android:key="pref_key_foto_rumah"
 			android:summary="Konfigurasi Foto Rumah Optional"
@@ -173,7 +181,7 @@
 					android:title="IP Internet FTP"
 					android:enabled="true"
 					android:summary="IP Internet FTP untuk mengirim foto via Internet"
-					android:defaultValue="36.82.105.84"/> -->
+					android:defaultValue="36.82.105.84"/>
 
 				<EditTextPreference
 					android:dialogTitle="Masukan Port Internet FTP"

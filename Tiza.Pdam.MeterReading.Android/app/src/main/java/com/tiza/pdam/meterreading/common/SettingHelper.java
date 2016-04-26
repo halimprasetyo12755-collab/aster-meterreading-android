@@ -89,6 +89,10 @@ public class SettingHelper {
 	public boolean getIsRumahOptional() {
 		return sharedPref.getBoolean("pref_key_foto_rumah", false);
 	}
+
+	public Integer getDigitPelanggan() {
+		return Integer.parseInt(sharedPref.getString("pref_digit_pelanggan", "8"));
+	}
 	
 	public int getConfKoordinat() {
 		return Integer.parseInt(sharedPref.getString("pref_key_koordinat", "1"));
