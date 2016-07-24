@@ -1,0 +1,890 @@
+Index: app/src/main/java/com/tiza/pdam/meterreading/Login_Activity.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- app/src/main/java/com/tiza/pdam/meterreading/Login_Activity.java	(revision 5bf51dced0c4f6a1342695fd52a4ea5516434b5e)
++++ app/src/main/java/com/tiza/pdam/meterreading/Login_Activity.java	(revision )
+@@ -14,6 +14,7 @@
+ import android.content.DialogInterface;
+ import android.content.Intent;
+ import android.graphics.drawable.GradientDrawable;
++import android.net.Uri;
+ import android.os.AsyncTask;
+ import android.os.Bundle;
+ import android.view.View;
+@@ -22,209 +23,322 @@
+ import android.widget.EditText;
+ import android.widget.Toast;
+ import com.actionbarsherlock.app.SherlockActivity;
++import com.google.android.gms.appindexing.Action;
++import com.google.android.gms.appindexing.AppIndex;
++import com.google.android.gms.common.api.GoogleApiClient;
+ import com.tiza.pdam.meterreading.common.AccountHelper;
+ import com.tiza.pdam.meterreading.common.DialogHelper;
+ import com.tiza.pdam.meterreading.database.Db_Helper;
++import com.tiza.pdam.meterreading.network.NetworkHelper;
++
+ import android.view.Window;
+ 
+ 
+ public class Login_Activity extends SherlockActivity {
+-	
+-	private EditText editTextUname;
+-	private EditText editTextPwd;
+-	private Button buttonLogin;
+-	private String Koneksi = "internet";
+-	private ProgressDialog pd;
+-	private AccountHelper accHelper;
++
++    private EditText editTextUname;
++    private EditText editTextPwd;
++    private Button buttonLogin;
++    private String Koneksi = "internet";
++    private ProgressDialog pd;
++    private AccountHelper accHelper;
++    private NetworkHelper networkHelp;
++    /**
++     * ATTENTION: This was auto-generated to implement the App Indexing API.
++     * See https://g.co/AppIndexing/AndroidStudio for more information.
++     */
++    private GoogleApiClient client;
+-	
++
++
+-	@Override
+-	public void onCreate(Bundle savedInstanceState) {
+-		setTheme(R.style.Theme_Sherlock_Light_DarkActionBar);
+-		super.onCreate(savedInstanceState);
+-		this.requestWindowFeature(Window.FEATURE_NO_TITLE);
+-		setContentView(R.layout.layout_login);
+-		
+-		accHelper = new AccountHelper(this);
+-		//GradientDrawable bg = (GradientDrawable) getResources().getDrawable(R.drawable.actionbar_gradient);
++    @Override
++    public void onCreate(Bundle savedInstanceState) {
++        setTheme(R.style.Theme_Sherlock_Light_DarkActionBar);
++        super.onCreate(savedInstanceState);
++        this.requestWindowFeature(Window.FEATURE_NO_TITLE);
++        setContentView(R.layout.layout_login);
++
++        accHelper = new AccountHelper(this);
++        //GradientDrawable bg = (GradientDrawable) getResources().getDrawable(R.drawable.actionbar_gradient);
+         //getSupportActionBar().setBackgroundDrawable(bg);
+-        
++
+         editTextUname = (EditText) this.findViewById(R.id.editTextKode);
+-		editTextPwd = (EditText) this.findViewById(R.id.editTextNama);
+-		buttonLogin = (Button) this.findViewById(R.id.buttonLogin);
+-		
++        editTextPwd = (EditText) this.findViewById(R.id.editTextNama);
++        buttonLogin = (Button) this.findViewById(R.id.buttonLogin);
++
+-		buttonLogin.setOnClickListener(new OnClickListener(){
++        buttonLogin.setOnClickListener(new OnClickListener() {
+ 
+-			public void onClick(View arg0) {
+-				Builder pilih = new Builder(Login_Activity.this);
+-		    	pilih.setTitle("Pilihan Koneksi");
++            public void onClick(View arg0) {
++                Builder pilih = new Builder(Login_Activity.this);
++                pilih.setTitle("Pilihan Koneksi");
+-		    	pilih.setItems(new String[] {"Internet", "Local" } , new DialogInterface.OnClickListener() {
++                pilih.setItems(new String[]{"Internet", "Local"}, new DialogInterface.OnClickListener() {
+-		            public void onClick(DialogInterface dialog, int which) {
++                    public void onClick(DialogInterface dialog, int which) {
+-		                switch(which){
++                        switch (which) {
+-		                case 0:
+-		                	Koneksi = "internet";
+-		                	new GetAsyncCariUser().execute(editTextUname.getText().toString(), editTextPwd.getText().toString());
++                            case 0:
++                                Koneksi = "internet";
++                                new GetAsyncCariUser().execute(editTextUname.getText().toString(), editTextPwd.getText().toString());
++                                new GetAsyncZonaPM().execute(editTextUname.getText().toString());
+-		                	break;
+-		                case 1:
+-		                	Koneksi = "lokal";
+-		                	new GetAsyncCariUser().execute(editTextUname.getText().toString(), editTextPwd.getText().toString());
++                                break;
++                            case 1:
++                                Koneksi = "lokal";
++                                new GetAsyncCariUser().execute(editTextUname.getText().toString(), editTextPwd.getText().toString());
++                                new GetAsyncZonaPM().execute(editTextUname.getText().toString());
+-		                	break;
+-		                }
+-		            }
+-		    	});   
+-		    	AlertDialog dialog = pilih.create();
+-			    dialog.show();
+-			}
+-			
+-		});
++                                break;
++                        }
++                    }
++                });
++                AlertDialog dialog = pilih.create();
++                dialog.show();
++            }
++
++        });
++
++        // ATTENTION: This was auto-generated to implement the App Indexing API.
++        // See https://g.co/AppIndexing/AndroidStudio for more information.
++        client = new GoogleApiClient.Builder(this).addApi(AppIndex.API).build();
+-	}
+-	
++    }
++
+-	private String getPesan(String cjson){
++    private String getPesan(String cjson) {
+-		try{
++        try {
+-			JSONObject c= new JSONObject(cjson);
++            JSONObject c = new JSONObject(cjson);
+-			String pesan = c.getString("pesan");
++            String pesan = c.getString("pesan");
+-			if(pesan.equals("ok")){
++            if (pesan.equals("ok")) {
+-				return "ok";
++                return "ok";
+-			}else{
++            } else {
+-				return "gagal";
+-			}
++                return "gagal";
++            }
+-		}catch(Exception ex){
++        } catch (Exception ex) {
+-			return "gagal";
+-		}
+-		
+-	}
+-	
+-	private void showProgress() {
+-		pd = new ProgressDialog(this);
++            return "gagal";
++        }
++
++    }
++
++    private void showProgress() {
++        pd = new ProgressDialog(this);
+         pd.setTitle("Processing...");
+         pd.setMessage("Checking User...");
+         pd.setCancelable(false);
+         pd.setIndeterminate(true);
+         pd.show();
+-	}
+-	
++    }
++
+-	private String getKeterangan(String cjson){
++    private String getKeterangan(String cjson) {
+-		try{
++        try {
+-			JSONObject c= new JSONObject(cjson);
++            JSONObject c = new JSONObject(cjson);
+-			String pesan = c.getString("keterangan");
+-			return pesan;
++            String pesan = c.getString("keterangan");
++            return pesan;
+-		}catch(Exception ex){
++        } catch (Exception ex) {
+-			return "";
+-		}
+-		
+-	}
+-	
+-	private String getUser(String username, String password) throws IOException {
+-		InputStream is = null;
+-		String Ip_Address = "";
++            return "";
++        }
++
++    }
++
++    private String getUser(String username, String password) throws IOException {
++        InputStream is = null;
++        String Ip_Address = "";
+-		if(Koneksi.equals("internet")){
++        if (Koneksi.equals("internet")) {
+-			//Ip_Address = "tiza-solution.ddns.net";
++            Ip_Address = "tiza-solution.ddns.net";
+-			//Ip_Address = "103.229.162.11";
++            //Ip_Address = "103.229.162.11";
+-			Ip_Address = "36.82.105.84";
++            //Ip_Address = "36.82.105.84";
+-		}else{
++        } else {
+-			Ip_Address = "192.168.1.3";
+-		}
+-		try {	        
++            Ip_Address = "192.168.1.3";
++        }
++        try {
+-			URL url = new URL("http://"+Ip_Address+":6446/boyolali/cek_user_pm.php?aksi=login&username="+username+"&password="+password);
++            URL url = new URL("http://" + Ip_Address + ":6446/boyolali/cek_user_pm.php?aksi=login&username=" + username + "&password=" + password);
+-	        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+-	        conn.setReadTimeout(60 * 1000); //60 Detik
+-	        conn.setConnectTimeout(60 * 1000); //60 Detik
+-	        conn.setRequestMethod("GET");
+-	        conn.setDoInput(true);
+-	        conn.connect();
+-	        is = conn.getInputStream();
+-	        
+-	        BufferedReader inputReader = new BufferedReader(new InputStreamReader(is));
+-	        String inputString;
+-    	    StringBuffer stringBuffer = new StringBuffer();                
+-    	    while ((inputString = inputReader.readLine()) != null) {
+-    	        stringBuffer.append(inputString);
+-    	    } 
+-    	    return stringBuffer.toString();
++            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
++            conn.setReadTimeout(60 * 1000); //60 Detik
++            conn.setConnectTimeout(60 * 1000); //60 Detik
++            conn.setRequestMethod("GET");
++            conn.setDoInput(true);
++            conn.connect();
++            is = conn.getInputStream();
++
++            BufferedReader inputReader = new BufferedReader(new InputStreamReader(is));
++            String inputString;
++            StringBuffer stringBuffer = new StringBuffer();
++            while ((inputString = inputReader.readLine()) != null) {
++                stringBuffer.append(inputString);
++            }
++            return stringBuffer.toString();
+-	    }
+-		finally
+-		{
+-	        if (is != null) 
+-	        {
++        } finally {
++            if (is != null) {
+-	            is.close();
+-	        } 
+-	    }
+-	}
+-	
++                is.close();
++            }
++        }
++    }
++
+-	private void doLogin(String Pm, String Nama, String Pwd, String Tipe){
++    private void doLogin(String Pm, String Nama, String Pwd, String Tipe, String Rekanan) {
+-		//DeleteAll();
++        //DeleteAll();
+-		Account acc = accHelper.CreateSyncAccount(Login_Activity.this,Pm,Pwd);
++        Account acc = accHelper.CreateSyncAccount(Login_Activity.this, Pm, Pwd);
++
+-		if(acc != null){
++        if (acc != null) {
+-			Db_Helper dbHelp = new Db_Helper(this);
++            Db_Helper dbHelp = new Db_Helper(this);
+-			try{
++            try {
+-				dbHelp.open();
++                dbHelp.open();
+-				dbHelp.insertPm(editTextUname.getText().toString(), Nama, Pm, "-", "-");
++                dbHelp.insertPm(editTextUname.getText().toString(), Nama, Pm, "-", Rekanan);
++
+-				//dbHelp.InsertReader(Pm, Nama,Tipe);
++                //dbHelp.InsertReader(Pm, Nama,Tipe);
+-			}catch(Exception ex){
++            } catch (Exception ex) {
+-				DialogHelper.ShowDialog("ERROR", ex.toString(), this);
++                DialogHelper.ShowDialog("ERROR", ex.toString(), this);
+-			}finally{
++            } finally {
+-				dbHelp.close();
+-				Intent intent = new Intent(Login_Activity.this, MainActivity.class);
+-	        	startActivity(intent);
+-	        	finish();
+-			}
+-		}
++                dbHelp.close();
++                Intent intent = new Intent(Login_Activity.this, MainActivity.class);
++                startActivity(intent);
++                finish();
++            }
++        }
++
+-	}
+-	
++    }
++
++    private String getZonaPM(String kdPm) {
++        String val = new String();
++        InputStream is = null;
++        String address = "download_zona_pm.php?pm=" + kdPm;
++        try {
++            String Ip_Address = "tiza-solution.ddns.net";
++            String Port = "6446";
++            String WebFolder = "boyolali";
++            URL url = new URL("http://" + Ip_Address + ":" + Port + "/" + WebFolder + "/" + address);
++            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
++            conn.setReadTimeout(60 * 3 * 1000); //60 Detik
++            conn.setConnectTimeout(60 * 3 * 1000); //60 Detik
++            conn.setRequestMethod("GET");
++            conn.setDoInput(true);
++            conn.connect();
++            is = conn.getInputStream();
++
++            BufferedReader inputReader = new BufferedReader(new InputStreamReader(is));
++            String inputString;
++            StringBuffer stringBuffer = new StringBuffer();
++            while ((inputString = inputReader.readLine()) != null) {
++                stringBuffer.append(inputString);
++            }
++            if (is != null) {
++                is.close();
++            }
++            val = stringBuffer.toString();
++            return val;
++        } catch (Exception ex) {
++            val = ex.toString();
++            return val;
++        }
++    }
++
++    @Override
++    public void onStart() {
++        super.onStart();
++
++        // ATTENTION: This was auto-generated to implement the App Indexing API.
++        // See https://g.co/AppIndexing/AndroidStudio for more information.
++        client.connect();
++        Action viewAction = Action.newAction(
++                Action.TYPE_VIEW, // TODO: choose an action type.
++                "Login_ Page", // TODO: Define a title for the content shown.
++                // TODO: If you have web page content that matches this app activity's content,
++                // make sure this auto-generated web page URL is correct.
++                // Otherwise, set the URL to null.
++                Uri.parse("http://host/path"),
++                // TODO: Make sure this auto-generated app URL is correct.
++                Uri.parse("android-app://com.tiza.pdam.meterreading/http/host/path")
++        );
++        AppIndex.AppIndexApi.start(client, viewAction);
++    }
++
++    @Override
++    public void onStop() {
++        super.onStop();
++
++        // ATTENTION: This was auto-generated to implement the App Indexing API.
++        // See https://g.co/AppIndexing/AndroidStudio for more information.
++        Action viewAction = Action.newAction(
++                Action.TYPE_VIEW, // TODO: choose an action type.
++                "Login_ Page", // TODO: Define a title for the content shown.
++                // TODO: If you have web page content that matches this app activity's content,
++                // make sure this auto-generated web page URL is correct.
++                // Otherwise, set the URL to null.
++                Uri.parse("http://host/path"),
++                // TODO: Make sure this auto-generated app URL is correct.
++                Uri.parse("android-app://com.tiza.pdam.meterreading/http/host/path")
++        );
++        AppIndex.AppIndexApi.end(client, viewAction);
++        client.disconnect();
++    }
++
++    private class GetAsyncZonaPM extends AsyncTask<String, Void, String> {
++
++        @Override
++        protected void onPreExecute() {
++            super.onPreExecute();
++        }
++
++        protected String doInBackground(String... params) {
++//            try {
++//                return getUser(params[0], params[1]);
++//            } catch (IOException e) {
++//                return "Error";
++            return getZonaPM(params[0]);
++//            }
++        }
++
++        @Override
++        protected void onPostExecute(String s) {
++            super.onPostExecute(s);
++        }
++    }
++
++
+-	private class GetAsyncCariUser extends AsyncTask<String, Void, String> {
++    private class GetAsyncCariUser extends AsyncTask<String, Void, String> {
+ 
+-		@Override
++        @Override
+-		protected void onPreExecute()
+-		{
++        protected void onPreExecute() {
+-			showProgress();
+-		}
+-		
+-		@Override
+-		protected String doInBackground(String... params) {			
+-			try {
++            showProgress();
++        }
++
++        @Override
++        protected String doInBackground(String... params) {
++            try {
+-				return getUser(params[0],params[1]);
++                return getUser(params[0], params[1]);
+             } catch (IOException e) {
+                 return "Error";
+             }
+-		}
+-		
+-		@Override
++        }
++
++        @Override
+         protected void onPostExecute(String result) {
+-			pd.dismiss();
++            pd.dismiss();
+-			if(result=="Error"){
++            if (result == "Error") {
+-				Builder builder = new Builder(Login_Activity.this);
+-			    builder.setMessage("Server Tidak Merespon");
+-			    builder.setCancelable(true);
+-			    builder.setPositiveButton("OK", null);
+-			    AlertDialog dialog = builder.create();
+-			    dialog.show();
++                Builder builder = new Builder(Login_Activity.this);
++                builder.setMessage("Server Tidak Merespon");
++                builder.setCancelable(true);
++                builder.setPositiveButton("OK", null);
++                AlertDialog dialog = builder.create();
++                dialog.show();
+-			}
+-			else
+-			{
++            } else {
+-				final String dataPackage = result;
+-				String pesan = getPesan(dataPackage);
++                final String dataPackage = result;
++                String pesan = getPesan(dataPackage);
+-				if(pesan.equals("ok")){
++                if (pesan.equals("ok")) {
+-					runOnUiThread(new Runnable() {
+-		                public void run() {	                	
+-							try {
+-								JSONObject c = new JSONObject(dataPackage);
+-								final String Kode = c.getString("pm");
+-			        			final String Nama = c.getString("nama");
+-			        			final String Admin = c.getString("tipe");
++                    runOnUiThread(new Runnable() {
++                        public void run() {
++                            try {
++                                JSONObject c = new JSONObject(dataPackage);
++                                final String Kode = c.getString("pm");
++                                final String Nama = c.getString("nama");
++                                final String Admin = c.getString("tipe");
+-			        			doLogin(Kode,Nama,"",Admin);
++                                final String Rekanan = c.getString("rkn");
++                                doLogin(Kode, Nama, "", Admin, Rekanan);
+-							} catch (Exception e) {
+-								Toast.makeText(Login_Activity.this, e.toString(), Toast.LENGTH_LONG).show();
+-							}
+-		                }
+-					});
++                            } catch (Exception e) {
++                                Toast.makeText(Login_Activity.this, e.toString(), Toast.LENGTH_LONG).show();
++                            }
++                        }
++                    });
+-				}else{
++                } else {
+-					Builder builder = new Builder(Login_Activity.this);
+-				    builder.setMessage(getKeterangan(dataPackage));
+-				    builder.setCancelable(true);
+-				    builder.setPositiveButton("OK", null);
+-				    AlertDialog dialog = builder.create();
+-				    dialog.show();
+-				}
+-			}
+-		}		
+-	}
++                    Builder builder = new Builder(Login_Activity.this);
++                    builder.setMessage(getKeterangan(dataPackage));
++                    builder.setCancelable(true);
++                    builder.setPositiveButton("OK", null);
++                    AlertDialog dialog = builder.create();
++                    dialog.show();
++                }
++            }
++        }
++    }
+ }
+Index: app/src/main/java/com/tiza/pdam/meterreading/database/Db_Helper.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- app/src/main/java/com/tiza/pdam/meterreading/database/Db_Helper.java	(revision 5bf51dced0c4f6a1342695fd52a4ea5516434b5e)
++++ app/src/main/java/com/tiza/pdam/meterreading/database/Db_Helper.java	(revision )
+@@ -35,6 +35,8 @@
+ 			//db.execSQL(Db_Table_Definiton.CREATE_TABLE_SETTING);
+ 			db.execSQL(Db_Table_Definiton.CREATE_TABLE_LOG_TRANSFER);
+ 			db.execSQL(Db_Table_Definiton.CREATE_TABLE_PELANGGAN);
++			db.execSQL(Db_Table_Definiton.CREATE_TABLE_ZONA_BACAAN);
++			db.execSQL(Db_Table_Definiton.CREATE_TABLE_ZONA_BACAAN_PM);
+ 		}
+ 
+ 		@Override
+@@ -46,6 +48,9 @@
+ 			//db.execSQL("DROP TABLE IF EXISTS SETTING");
+ 			db.execSQL("DROP TABLE IF EXISTS LOG_TRANSFER");
+ 			db.execSQL("DROP TABLE IF EXISTS CUSTOMER");
++			db.execSQL("DROP TABLE IF EXISTS ZONA_BACAAN");
++			db.execSQL("DROP TABLE IF EXISTS ZONA_BACAAN_PM");
++
+ 			onCreate(db);
+ 		}
+ 	}
+@@ -89,7 +94,10 @@
+ 			return "";
+ 		}
+ 	}
+-	
++
++
++
++
+ 	public void updateNoMeter(String Idlgn, String Nomor_ma){
+ 		db.execSQL("UPDATE CUSTOMER SET NO_METER='"+Nomor_ma+"' WHERE IDLGN='"+Idlgn+"'");
+ 	}
+@@ -281,6 +289,23 @@
+ 	
+ 	public void updateHasilBaca(String IDLGN,String TGL_BACA,String STAND_BACA,String KD_BACA, String KOORD_BACA, String PM_BACA){
+ 		db.execSQL("UPDATE CUSTOMER SET TGL_BACA='"+TGL_BACA+"',STAND_BACA='"+STAND_BACA+"',KD_BACA='"+KD_BACA+"',KOORD_BACA='"+KOORD_BACA+"',PM_BACA='"+PM_BACA+"',IS_READ=1 WHERE IDLGN='"+IDLGN+"'");
++	}
++
++
++	public long insertZone (String Kode,String Nama_Zone,String Nama_Cabang){
++		ContentValues cv = new ContentValues();
++		cv.put("KDZONA", Kode);
++		cv.put("NM_ZONA",Nama_Zone);
++		cv.put("NM_CABANG", Nama_Cabang);
++		return db.insert("ZONA_BACAAN", null, cv);
++
++	}
++
++	public long insertZone_PM (String Kode){
++		ContentValues cv = new ContentValues();
++		cv.put("KDZONA", Kode);
++		return db.insert("ZONA_BACAAN_PM", null, cv);
++
+ 	}
+-	
++
+ }
+Index: app/src/main/res/xml/preferences.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- app/src/main/res/xml/preferences.xml	(revision 5bf51dced0c4f6a1342695fd52a4ea5516434b5e)
++++ app/src/main/res/xml/preferences.xml	(revision )
+@@ -120,7 +120,7 @@
+ 					android:title="IP Internet"
+ 					android:enabled="true"
+ 					android:summary="IP Internet untuk mengirim data via Internet"
+-					android:defaultValue="36.82.105.84"/>
++					android:defaultValue="tiza-solution.ddns.net"/>
+ 
+ 
+ 				<EditTextPreference
+@@ -181,7 +181,7 @@
+ 					android:title="IP Internet FTP"
+ 					android:enabled="true"
+ 					android:summary="IP Internet FTP untuk mengirim foto via Internet"
+-					android:defaultValue="36.82.105.84"/>
++					android:defaultValue="tiza-solution.ddns.net"/>
+ 
+ 				<EditTextPreference
+ 					android:dialogTitle="Masukan Port Internet FTP"
+@@ -220,14 +220,16 @@
+ 					android:positiveButtonText="Ok"
+ 					android:key="pref_key_username_ftp"
+ 					android:title="Username FTP"
+-					android:summary="Username untuk masuk ke FTP" android:defaultValue="bacameter"/>
++					android:summary="Username untuk masuk ke FTP"
++					android:defaultValue="developer"/>
+ 
+ 				<EditTextPreference
+ 					android:dialogTitle="Masukan Password FTP"
+ 					android:positiveButtonText="Ok"
+ 					android:key="pref_key_password_ftp"
+ 					android:title="Password FTP"
+-					android:summary="Password untuk masuk ke FTP" android:defaultValue="password.1"/>
++					android:summary="Password untuk masuk ke FTP"
++					android:defaultValue="password.1"/>
+ 
+ 			</PreferenceCategory>
+ 
+Index: app/app.iml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- app/app.iml	(revision 5bf51dced0c4f6a1342695fd52a4ea5516434b5e)
++++ app/app.iml	(revision )
+@@ -64,14 +64,6 @@
+       <sourceFolder url="file://$MODULE_DIR$/src/main/jni" isTestSource="false" />
+       <sourceFolder url="file://$MODULE_DIR$/src/main/rs" isTestSource="false" />
+       <sourceFolder url="file://$MODULE_DIR$/src/main/shaders" isTestSource="false" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/test/res" type="java-test-resource" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/test/resources" type="java-test-resource" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/test/assets" type="java-test-resource" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/test/aidl" isTestSource="true" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/test/java" isTestSource="true" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/test/jni" isTestSource="true" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/test/rs" isTestSource="true" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/test/shaders" isTestSource="true" />
+       <sourceFolder url="file://$MODULE_DIR$/src/androidTest/res" type="java-test-resource" />
+       <sourceFolder url="file://$MODULE_DIR$/src/androidTest/resources" type="java-test-resource" />
+       <sourceFolder url="file://$MODULE_DIR$/src/androidTest/assets" type="java-test-resource" />
+@@ -80,37 +72,38 @@
+       <sourceFolder url="file://$MODULE_DIR$/src/androidTest/jni" isTestSource="true" />
+       <sourceFolder url="file://$MODULE_DIR$/src/androidTest/rs" isTestSource="true" />
+       <sourceFolder url="file://$MODULE_DIR$/src/androidTest/shaders" isTestSource="true" />
++      <sourceFolder url="file://$MODULE_DIR$/src/test/res" type="java-test-resource" />
++      <sourceFolder url="file://$MODULE_DIR$/src/test/resources" type="java-test-resource" />
++      <sourceFolder url="file://$MODULE_DIR$/src/test/assets" type="java-test-resource" />
++      <sourceFolder url="file://$MODULE_DIR$/src/test/aidl" isTestSource="true" />
++      <sourceFolder url="file://$MODULE_DIR$/src/test/java" isTestSource="true" />
++      <sourceFolder url="file://$MODULE_DIR$/src/test/jni" isTestSource="true" />
++      <sourceFolder url="file://$MODULE_DIR$/src/test/rs" isTestSource="true" />
++      <sourceFolder url="file://$MODULE_DIR$/src/test/shaders" isTestSource="true" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/assets" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/blame" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/builds" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/bundles" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/classes" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/dependency-cache" />
++      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/exploded-aar/com.android.support/support-v4/22.2.0/jars" />
++      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/exploded-aar/com.google.android.gms/play-services-appindexing/8.1.0/jars" />
++      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/exploded-aar/com.google.android.gms/play-services-basement/8.1.0/jars" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/incremental" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/incremental-classes" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/incremental-runtime-classes" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/incremental-safeguard" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/incremental-verifier" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/instant-run-support" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/jniLibs" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/manifests" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/pre-dexed" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/reload-dex" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/res" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/restart-dex" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/rs" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/shaders" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/symbols" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/transforms" />
+       <excludeFolder url="file://$MODULE_DIR$/build/outputs" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/tmp" />
+     </content>
+     <orderEntry type="jdk" jdkName="Android API 17 Platform" jdkType="Android SDK" />
+     <orderEntry type="sourceFolder" forTests="false" />
+     <orderEntry type="library" exported="" name="httpmime-4.2.5" level="project" />
++    <orderEntry type="library" exported="" name="play-services-basement-8.1.0" level="project" />
++    <orderEntry type="library" exported="" name="play-services-appindexing-8.1.0" level="project" />
+     <orderEntry type="library" exported="" name="commons-net-ftp-2.0" level="project" />
++    <orderEntry type="library" exported="" name="support-annotations-22.2.0" level="project" />
++    <orderEntry type="library" exported="" name="support-v4-22.2.0" level="project" />
++    <orderEntry type="module" module-name="actionbarsherlock" exported="" />
+     <orderEntry type="module" module-name="librarysliding" exported="" />
+     <orderEntry type="module" module-name="google-play-services_lib" exported="" />
+-    <orderEntry type="module" module-name="actionbarsherlock" exported="" />
+   </component>
+ </module>
+\ No newline at end of file
+Index: app/build.gradle
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- app/build.gradle	(revision 5bf51dced0c4f6a1342695fd52a4ea5516434b5e)
++++ app/build.gradle	(revision )
+@@ -30,4 +30,7 @@
+     compile project(':actionbarsherlock')
+     compile project(':google-play-services_lib')
+     compile project(':librarysliding')
++    compile ('com.google.android.gms:play-services-appindexing:8.1.0'){
++        force = true;
++    }
+ }
+Index: app/src/main/AndroidManifest.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- app/src/main/AndroidManifest.xml	(revision 5bf51dced0c4f6a1342695fd52a4ea5516434b5e)
++++ app/src/main/AndroidManifest.xml	(revision )
+@@ -111,7 +111,11 @@
+             </intent-filter>
+             <meta-data android:name="android.content.SyncAdapter"
+                 android:resource="@xml/syncadapter" />
+-        </service>
++        </service><!-- ATTENTION: This was auto-generated to add Google Play services to your project for
++     App Indexing.  See https://g.co/AppIndexing/AndroidStudio for more information. -->
++        <meta-data
++            android:name="com.google.android.gms.version"
++            android:value="@integer/google_play_services_version" />
+     </application>
+ 
+ </manifest>
+\ No newline at end of file
+Index: app/src/main/java/com/tiza/pdam/meterreading/network/NetworkHelper.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- app/src/main/java/com/tiza/pdam/meterreading/network/NetworkHelper.java	(revision 5bf51dced0c4f6a1342695fd52a4ea5516434b5e)
++++ app/src/main/java/com/tiza/pdam/meterreading/network/NetworkHelper.java	(revision )
+@@ -14,6 +14,7 @@
+ import android.content.DialogInterface;
+ import android.os.AsyncTask;
+ import android.support.v4.app.Fragment;
++import android.util.Log;
+ 
+ public class NetworkHelper {
+ 
+@@ -32,7 +33,8 @@
+ 		this.fragment = fragment;
+ 		this.settingHelper = new SettingHelper(context);
+ 	}
+-	
++
++
+ 	public void StartdownloadData(String address, int KritDownload, boolean delBacaan){
+ 		this.KritDownload = KritDownload;
+ 		this.delBacaan = delBacaan;
+@@ -145,7 +147,9 @@
+ 	        } 
+     	    val[0] = "1";
+     	    val[1] = stringBuffer.toString();
++
++
+-    	    return val;
++			return val;
+ 	    }
+ 		catch(Exception ex){
+ 			val[0] = "0";
+Index: librarysliding/librarysliding.iml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- librarysliding/librarysliding.iml	(revision 5bf51dced0c4f6a1342695fd52a4ea5516434b5e)
++++ librarysliding/librarysliding.iml	(revision )
+@@ -60,14 +60,6 @@
+       <sourceFolder url="file://$MODULE_DIR$/src" isTestSource="false" />
+       <sourceFolder url="file://$MODULE_DIR$/src/main/jni" isTestSource="false" />
+       <sourceFolder url="file://$MODULE_DIR$/src/main/shaders" isTestSource="false" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/res" type="java-test-resource" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/resources" type="java-test-resource" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/assets" type="java-test-resource" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/aidl" isTestSource="true" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/java" isTestSource="true" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/jni" isTestSource="true" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/rs" isTestSource="true" />
+-      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/shaders" isTestSource="true" />
+       <sourceFolder url="file://$MODULE_DIR$/src/test/res" type="java-test-resource" />
+       <sourceFolder url="file://$MODULE_DIR$/src/test/resources" type="java-test-resource" />
+       <sourceFolder url="file://$MODULE_DIR$/src/test/assets" type="java-test-resource" />
+@@ -76,7 +68,14 @@
+       <sourceFolder url="file://$MODULE_DIR$/src/test/jni" isTestSource="true" />
+       <sourceFolder url="file://$MODULE_DIR$/src/test/rs" isTestSource="true" />
+       <sourceFolder url="file://$MODULE_DIR$/src/test/shaders" isTestSource="true" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/assets" />
++      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/res" type="java-test-resource" />
++      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/resources" type="java-test-resource" />
++      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/assets" type="java-test-resource" />
++      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/aidl" isTestSource="true" />
++      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/java" isTestSource="true" />
++      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/jni" isTestSource="true" />
++      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/rs" isTestSource="true" />
++      <sourceFolder url="file://$MODULE_DIR$/src/androidTest/shaders" isTestSource="true" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/blame" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/bundles" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/classes" />
+@@ -88,7 +87,6 @@
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/res" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/rs" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/shaders" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/symbols" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/transforms" />
+       <excludeFolder url="file://$MODULE_DIR$/build/outputs" />
+       <excludeFolder url="file://$MODULE_DIR$/build/tmp" />
+\ No newline at end of file
+Index: app/src/main/java/com/tiza/pdam/meterreading/Main_Fragment.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- app/src/main/java/com/tiza/pdam/meterreading/Main_Fragment.java	(revision 5bf51dced0c4f6a1342695fd52a4ea5516434b5e)
++++ app/src/main/java/com/tiza/pdam/meterreading/Main_Fragment.java	(revision )
+@@ -36,7 +36,7 @@
+ 			Cursor pm = db.getSinglePm();
+ 			if(pm.getCount()>0){
+ 				pm.moveToFirst();
+-				txtNmPm.setText(pm.getString(pm.getColumnIndex("NAMA")));
++				txtNmPm.setText(pm.getString(pm.getColumnIndex("NM_REKANAN")));
+ 			}
+ 		}catch(Exception ex){
+ 			DialogHelper.ShowDialog("ERROR", ex.toString(), getActivity());
+Index: google-play-services_lib/google-play-services_lib.iml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- google-play-services_lib/google-play-services_lib.iml	(revision 5bf51dced0c4f6a1342695fd52a4ea5516434b5e)
++++ google-play-services_lib/google-play-services_lib.iml	(revision )
+@@ -76,8 +76,6 @@
+       <sourceFolder url="file://$MODULE_DIR$/src/test/jni" isTestSource="true" />
+       <sourceFolder url="file://$MODULE_DIR$/src/test/rs" isTestSource="true" />
+       <sourceFolder url="file://$MODULE_DIR$/src/test/shaders" isTestSource="true" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/assets" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/blame" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/bundles" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/classes" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/dependency-cache" />
+@@ -85,10 +83,8 @@
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/incremental-safeguard" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/jniLibs" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/lint" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/res" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/rs" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/shaders" />
+-      <excludeFolder url="file://$MODULE_DIR$/build/intermediates/symbols" />
+       <excludeFolder url="file://$MODULE_DIR$/build/intermediates/transforms" />
+       <excludeFolder url="file://$MODULE_DIR$/build/outputs" />
+       <excludeFolder url="file://$MODULE_DIR$/build/tmp" />
+\ No newline at end of file
+Index: app/src/main/java/com/tiza/pdam/meterreading/database/Db_Table_Definiton.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+--- app/src/main/java/com/tiza/pdam/meterreading/database/Db_Table_Definiton.java	(revision 5bf51dced0c4f6a1342695fd52a4ea5516434b5e)
++++ app/src/main/java/com/tiza/pdam/meterreading/database/Db_Table_Definiton.java	(revision )
+@@ -24,5 +24,11 @@
+ 			"STAND_BACA DOUBLE,TGL_BACA DATE,KD_BACA TEXT,KOORD_BACA TEXT,PM_BACA TEXT,IS_READ INT," +
+ 			"ST INT,IS_TRANSFER INT,TGL_TRANSFER DATE,PM TEXT," +
+ 			"RETRI INT,LIMBAH INT,TGK INT,KD_CU TEXT, UNIQUE (IDLGN) ON CONFLICT IGNORE);";
+-	
++
++	public static String CREATE_TABLE_ZONA_BACAAN = "CREATE TABLE ZONA_BACAAN" +
++			"(KDZONA TEXT,NM_ZONA TEXT,NM_CABANG TEXT);";
++
++	public static String CREATE_TABLE_ZONA_BACAAN_PM = "CREATE TABLE ZONA_BACAAN_PM" +
++			"(KDZONA TEXT);";
++
+ }

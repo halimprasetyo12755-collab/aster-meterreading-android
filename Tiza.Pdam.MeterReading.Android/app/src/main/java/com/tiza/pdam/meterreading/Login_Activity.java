@@ -6,6 +6,8 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+
+import org.json.JSONArray;
 import org.json.JSONObject;
 import android.accounts.Account;
 import android.app.AlertDialog;
@@ -63,10 +65,12 @@ public class Login_Activity extends SherlockActivity {
 		                case 0:
 		                	Koneksi = "internet";
 		                	new GetAsyncCariUser().execute(editTextUname.getText().toString(), editTextPwd.getText().toString());
+							new GetAsyncZonaPM().execute(editTextUname.getText().toString());
 		                	break;
 		                case 1:
 		                	Koneksi = "lokal";
 		                	new GetAsyncCariUser().execute(editTextUname.getText().toString(), editTextPwd.getText().toString());
+							new GetAsyncZonaPM().execute(editTextUname.getText().toString());
 		                	break;
 		                }
 		            }
@@ -112,14 +116,54 @@ public class Login_Activity extends SherlockActivity {
 		}
 		
 	}
-	
+
+	private String getZonaPM(String kd_catat) throws  IOException {
+		InputStream is = null;
+		String Ip_Address = "";
+		if(Koneksi.equals("internet")){
+			Ip_Address = "tiza-solution.ddns.net";
+			//Ip_Address = "103.229.162.11";
+//			Ip_Address = "36.82.105.84";
+		}else{
+			Ip_Address = "192.168.1.3";
+		}
+		try {
+			URL url = new URL("http://"+Ip_Address+":6446/boyolali/download_zona_pm.php?pm="+kd_catat);
+			HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+			conn.setReadTimeout(60 * 1000); //60 Detik
+			conn.setConnectTimeout(60 * 1000); //60 Detik
+			conn.setRequestMethod("GET");
+			conn.setDoInput(true);
+			conn.connect();
+			is = conn.getInputStream();
+
+			BufferedReader inputReader = new BufferedReader(new InputStreamReader(is));
+			String inputString;
+			StringBuffer stringBuffer = new StringBuffer();
+			while ((inputString = inputReader.readLine()) != null) {
+				stringBuffer.append(inputString);
+			}
+			return stringBuffer.toString();
+		}
+		catch(Exception ex){
+			return ex.getMessage();
+		}
+		finally
+		{
+			if (is != null)
+			{
+				is.close();
+			}
+		}
+	}
+
 	private String getUser(String username, String password) throws IOException {
 		InputStream is = null;
 		String Ip_Address = "";
 		if(Koneksi.equals("internet")){
-			//Ip_Address = "tiza-solution.ddns.net";
+			Ip_Address = "tiza-solution.ddns.net";
 			//Ip_Address = "103.229.162.11";
-			Ip_Address = "36.82.105.84";
+//			Ip_Address = "36.82.105.84";
 		}else{
 			Ip_Address = "192.168.1.3";
 		}
@@ -149,15 +193,41 @@ public class Login_Activity extends SherlockActivity {
 	        } 
 	    }
 	}
-	
-	private void doLogin(String Pm, String Nama, String Pwd, String Tipe){
+
+	private void deletezona()
+	{
+		Db_Helper dbHelp = new Db_Helper(this);
+		try{
+			dbHelp.open();
+			dbHelp.deleteZona();
+			//dbHelp.InsertReader(Pm, Nama,Tipe);
+		}catch(Exception ex){
+			DialogHelper.ShowDialog("ERROR", ex.toString(), this);
+		}
+
+
+	}
+
+	private void doZona(String zona)
+	{
+		Db_Helper dbHelp = new Db_Helper(this);
+		try{
+			dbHelp.open();
+			dbHelp.insertZona(zona);
+			//dbHelp.InsertReader(Pm, Nama,Tipe);
+		}catch(Exception ex){
+			DialogHelper.ShowDialog("ERROR", ex.toString(), this);
+		}
+	}
+
+	private void doLogin(String Pm, String Nama, String Pwd, String Tipe, String rekanan){
 		//DeleteAll();
 		Account acc = accHelper.CreateSyncAccount(Login_Activity.this,Pm,Pwd);
 		if(acc != null){
 			Db_Helper dbHelp = new Db_Helper(this);
 			try{
 				dbHelp.open();
-				dbHelp.insertPm(editTextUname.getText().toString(), Nama, Pm, "-", "-");
+				dbHelp.insertPm(editTextUname.getText().toString(), Nama, Pm, "-", rekanan);
 				//dbHelp.InsertReader(Pm, Nama,Tipe);
 			}catch(Exception ex){
 				DialogHelper.ShowDialog("ERROR", ex.toString(), this);
@@ -169,6 +239,60 @@ public class Login_Activity extends SherlockActivity {
 			}
 		}
 	}
+
+	private class GetAsyncZonaPM extends  AsyncTask<String,Void,String >{
+		@Override
+		protected void onPreExecute()
+		{
+			showProgress();
+		}
+
+
+		@Override
+		protected String doInBackground(String... params) {
+			try {
+				return getZonaPM(params[0]);
+			} catch (IOException e) {
+				return "Error";
+			}
+		}
+
+		@Override
+		protected void onPostExecute(String result) {
+			pd.dismiss();
+				final String dataPackage = result;
+//				String pesan = getPesan(dataPackage);
+//				if(pesan.equals("ok")){
+				runOnUiThread(new Runnable() {
+					public void run() {
+						try {
+							JSONArray c = new JSONArray(dataPackage);
+							deletezona();
+							for (int i = 0;i < c.length();i++){
+								JSONObject rec = c.getJSONObject(i);
+								final String s = rec.getString("zona");
+								doZona(s);
+							}
+//							final String Kode = c.getString("zona");
+//							doLogin(Kode,Nama,"",Admin,Rekanan);
+						} catch (Exception e) {
+							String s = e.getMessage();
+						}
+					}
+					});
+/*				}else{
+					Builder builder = new Builder(Login_Activity.this);
+					builder.setMessage(getKeterangan(dataPackage));
+					builder.setCancelable(true);
+					builder.setPositiveButton("OK", null);
+					AlertDialog dialog = builder.create();
+					dialog.show();
+*/
+
+		}
+
+	}
+
 	
 	private class GetAsyncCariUser extends AsyncTask<String, Void, String> {
 
@@ -210,7 +334,8 @@ public class Login_Activity extends SherlockActivity {
 								final String Kode = c.getString("pm");
 			        			final String Nama = c.getString("nama");
 			        			final String Admin = c.getString("tipe");
-			        			doLogin(Kode,Nama,"",Admin);
+								final String Rekanan = c.getString("rkn");
+			        			doLogin(Kode,Nama,"",Admin,Rekanan);
 							} catch (Exception e) {
 								Toast.makeText(Login_Activity.this, e.toString(), Toast.LENGTH_LONG).show();
 							}

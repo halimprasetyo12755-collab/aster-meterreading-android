@@ -35,6 +35,7 @@ public class Db_Helper {
 			//db.execSQL(Db_Table_Definiton.CREATE_TABLE_SETTING);
 			db.execSQL(Db_Table_Definiton.CREATE_TABLE_LOG_TRANSFER);
 			db.execSQL(Db_Table_Definiton.CREATE_TABLE_PELANGGAN);
+			db.execSQL(Db_Table_Definiton.Create_Table_zona_by_PM);
 		}
 
 		@Override
@@ -46,6 +47,7 @@ public class Db_Helper {
 			//db.execSQL("DROP TABLE IF EXISTS SETTING");
 			db.execSQL("DROP TABLE IF EXISTS LOG_TRANSFER");
 			db.execSQL("DROP TABLE IF EXISTS CUSTOMER");
+			db.execSQL("DROP TABLE IF EXISTS ZONA");
 			onCreate(db);
 		}
 	}
@@ -264,6 +266,18 @@ public class Db_Helper {
 	public void emptyCatatan(){
 		db.execSQL("DELETE FROM CATATAN");
 	}
+
+	public void insertZona(String zona){
+		db.execSQL("INSERT INTO ZONA VALUES ('" + zona + "')");
+
+	}
+
+	public void deleteZona(){
+		db.execSQL("DELETE FROM ZONA");
+
+	}
+
+
 	
 	public void insertPm(String Username,String Nama,String KodePm,String KodeRkn, String NmRkn){
 		db.execSQL("DELETE FROM USER");

@@ -36,7 +36,7 @@ public class Main_Fragment extends Fragment {
 			Cursor pm = db.getSinglePm();
 			if(pm.getCount()>0){
 				pm.moveToFirst();
-				txtNmPm.setText(pm.getString(pm.getColumnIndex("NAMA")));
+				txtNmPm.setText(pm.getString(pm.getColumnIndex("NM_REKANAN")));
 			}
 		}catch(Exception ex){
 			DialogHelper.ShowDialog("ERROR", ex.toString(), getActivity());
