@@ -277,7 +277,26 @@ public class Db_Helper {
 
 	}
 
+	public List<String> getAllLabels(){
+		List<String> labels = new ArrayList<String>();
 
+		// Select All Query
+		Cursor cursor = db.rawQuery("SELECT KDZONA FROM ZONA", null);
+
+		// looping through all rows and adding to list
+		if (cursor.moveToFirst()) {
+			do {
+				labels.add(cursor.getString(0));
+			} while (cursor.moveToNext());
+		}
+
+		// closing connection
+		cursor.close();
+		db.close();
+
+		// returning lables
+		return labels;
+	}
 	
 	public void insertPm(String Username,String Nama,String KodePm,String KodeRkn, String NmRkn){
 		db.execSQL("DELETE FROM USER");

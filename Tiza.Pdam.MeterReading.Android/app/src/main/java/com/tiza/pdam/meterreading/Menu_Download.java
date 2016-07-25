@@ -3,6 +3,7 @@ package com.tiza.pdam.meterreading;
 import com.tiza.pdam.meterreading.common.AccountHelper;
 import com.tiza.pdam.meterreading.common.DatePickerFragment;
 import com.tiza.pdam.meterreading.common.DialogHelper;
+import com.tiza.pdam.meterreading.database.Db_Helper;
 import com.tiza.pdam.meterreading.network.NetworkHelper;
 import android.app.AlertDialog;
 import android.os.Bundle;
@@ -11,12 +12,15 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.Spinner;
 import android.widget.Toast;
+
+import java.util.List;
 
 public class Menu_Download extends Fragment {
 
@@ -32,6 +36,7 @@ public class Menu_Download extends Fragment {
 	private AccountHelper account;
 	private CheckBox checkBoxDel;
 	private Spinner spinnerKrit;
+	private Spinner spinnerZona;
 	@Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, 
         Bundle savedInstanceState) {
@@ -42,15 +47,46 @@ public class Menu_Download extends Fragment {
 		btnDownloadMaster = (Button)view.findViewById(R.id.buttonMaster);
 		checkBoxDel = (CheckBox)view.findViewById(R.id.checkBoxDel);
 		spinnerKrit = (Spinner) view.findViewById(R.id.spinnerKrit);
-		
+		spinnerZona = (Spinner) view.findViewById(R.id.spinnerZona);
 		networkHelp = new NetworkHelper(getActivity(),this);
 		account = new AccountHelper(getActivity());
 		
 		edTxtDate.setText(DialogHelper.getddmmyy());
+		loadSpinnerData();
 		configureBtnAction();
 		return view;
 	}
-	
+
+	private void loadSpinnerData() {
+		// database handler
+
+		try{
+			Db_Helper db = new Db_Helper(getActivity());
+			db.open();
+
+			// Spinner Drop down elements
+			List<String> lables = db.getAllLabels();
+
+			// Creating adapter for spinner
+			ArrayAdapter<String> dataAdapter = new ArrayAdapter<String>(getActivity(),
+					android.R.layout.simple_spinner_item, lables);
+
+			// Drop down layout style - list view with radio button
+			dataAdapter
+					.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+			// attaching data adapter to spinner
+			spinnerZona.setAdapter(dataAdapter);
+			db.close();
+		}
+		catch (Exception ex)
+		{
+			String S = ex.getMessage();
+		}
+	}
+
+
+
 	private void configureBtnAction(){
 		btnDatePicker.setOnClickListener(new OnClickListener(){
 			@Override
@@ -67,9 +103,11 @@ public class Menu_Download extends Fragment {
 			@Override
 			public void onClick(View arg0) {
 				// TODO Auto-generated method stub
-				String Pil = String.valueOf(spinnerKrit.getSelectedItemPosition()+1);
+				String Pil = "1";
+				String zona = String.valueOf(spinnerZona.getSelectedItemPosition()+1);
 				//DialogHelper.ShowDialog("TES","download_beban_baca.php?pm="+account.getKodePmByAccount()+"&pil="+Pil+"&tgl="+DialogHelper.getyyyymmdd(), getActivity());
-				networkHelp.StartdownloadData("download_beban_baca.php?pm="+account.getKodePmByAccount()+"&pil="+Pil+"&tgl="+DialogHelper.flipTgl(edTxtDate.getText().toString()),1,checkBoxDel.isChecked());
+				networkHelp.StartdownloadData("download_beban_baca.php?pm="+zona+"&pil="+Pil+"&tgl="+DialogHelper.flipTgl(edTxtDate.getText().toString()),1,checkBoxDel.isChecked());
+//				networkHelp.StartdownloadData("download_beban_baca.php?pm="+Pil+"&tgl="+DialogHelper.flipTgl(edTxtDate.getText().toString()),1,checkBoxDel.isChecked());
 			}
 			
 		});

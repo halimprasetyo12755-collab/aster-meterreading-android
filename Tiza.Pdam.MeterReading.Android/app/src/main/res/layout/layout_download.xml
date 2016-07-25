@@ -27,39 +27,52 @@
 	        android:layout_width="match_parent"
 	        android:entries="@array/download_array"
 	        android:layout_height="wrap_content" />
-	
-	    <TextView
+
+		<TextView
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="Pilih Zona Baca"
+			android:id="@+id/textView5" />
+
+		<TextView
 	        android:id="@+id/textView1"
 	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content"
+	        android:layout_height="4dp"
 	        android:text="@string/txtTglBebanTitle"
-	        android:textAppearance="?android:attr/textAppearanceMedium" />
-	
-	    <LinearLayout
+	        android:textAppearance="?android:attr/textAppearanceMedium"
+			android:visibility="invisible"
+			android:layout_gravity="right" />
+
+		<LinearLayout
 	        android:layout_width="match_parent"
 	        android:layout_height="wrap_content"
 	        android:orientation="horizontal" >
-	
-	        <EditText
-	            android:id="@+id/edtxtDate"
-	            android:layout_width="wrap_content"
-	            android:layout_height="match_parent"
-	            android:layout_weight="0.66"
-	            android:ems="10"
-	            android:focusable="false"
-	            android:inputType="date" >
-	        </EditText>
-	
-	        <ImageButton
+
+			<Spinner
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:id="@+id/spinnerZona" />
+
+			<EditText
+                android:id="@+id/edtxtDate"
+                android:layout_width="30dp"
+                android:layout_height="match_parent"
+                android:ems="10"
+                android:focusable="false"
+                android:inputType="date"
+                android:visibility="invisible">
+            </EditText>
+
+			<ImageButton
 	            android:id="@+id/btnDatePicker"
 	            android:contentDescription="@string/txtButton"
 	            android:layout_width="50dip"
-	            android:layout_weight="0.67"
-	            android:layout_height="40dip"
+				android:layout_height="match_parent"
 	            style="@style/btnStyleBeige"
-	            android:src="@android:drawable/ic_menu_my_calendar" />
-	
-	    </LinearLayout>
+	            android:src="@android:drawable/ic_menu_my_calendar"
+				android:visibility="invisible" />
+
+		</LinearLayout>
 	
 	   <CheckBox
 	       android:id="@+id/checkBoxDel"
