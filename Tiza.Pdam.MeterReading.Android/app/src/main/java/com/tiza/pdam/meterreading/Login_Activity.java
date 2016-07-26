@@ -65,18 +65,18 @@ public class Login_Activity extends SherlockActivity {
 		                case 0:
 		                	Koneksi = "internet";
 		                	new GetAsyncCariUser().execute(editTextUname.getText().toString(), editTextPwd.getText().toString());
-							new GetAsyncZonaPM().execute(editTextUname.getText().toString());
 		                	break;
 		                case 1:
 		                	Koneksi = "lokal";
 		                	new GetAsyncCariUser().execute(editTextUname.getText().toString(), editTextPwd.getText().toString());
-							new GetAsyncZonaPM().execute(editTextUname.getText().toString());
 		                	break;
 		                }
 		            }
 		    	});   
 		    	AlertDialog dialog = pilih.create();
 			    dialog.show();
+				new GetAsyncZonaPM().execute(editTextUname.getText().toString());
+
 			}
 			
 		});
