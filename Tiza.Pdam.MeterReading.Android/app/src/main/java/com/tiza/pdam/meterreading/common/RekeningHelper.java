@@ -8,15 +8,15 @@ import android.database.Cursor;
 
 public class RekeningHelper {
 
-	public static Rekening getRpRekening(String Idlgn, int nPakai, int nTrp1, int nTrp2, int nTrp3, 
+	public static Rekening getRpRekening(String Idlgn, int nPakai, int nTrp1, int nTrp2, int nTrp3,int nTrp4,
 			int nByadm, int nBersih, int Tgk){
 		Rekening rek = new Rekening();
 		rek.setIdlgn(Idlgn);
-		int nPakai2,nLevel1,nPakai3,nLevel2,nLevel3 = 0;
-		int nTarif1,nTarif2,nTarif3;
+		int nPakai2,nLevel1,nPakai3,nLevel2,nLevel3,nLevel4=0,nPakai4 = 0;
+		int nTarif1,nTarif2,nTarif3,nTarif4;
 		int nHarga = 0, nMaterai = 0, nTotal = 0, nLimbah = 0;
 		int nGrand = 0;
-/*
+
         if(nPakai>10){
 			nLevel1=10;
 			nPakai2=nPakai-10;
@@ -32,11 +32,21 @@ public class RekeningHelper {
 			nLevel2=nPakai2;
 			nPakai3=0;
 		}
-		
-		if(nPakai3>0){
+
+		if(nPakai3>10){
+			nLevel3=50;
+			nPakai4=nPakai3-50;
+		}else{
 			nLevel3=nPakai3;
+			nPakai4=0;
 		}
-*/
+
+
+		if(nPakai4>0){
+			nLevel4=nPakai4;
+		}
+
+/*
         if(nPakai>10){
             nLevel1=10;
             nPakai2=nPakai-10;
@@ -44,7 +54,7 @@ public class RekeningHelper {
             nLevel1=nPakai;
             nPakai2=0;
         }
-
+*/
 /*        if(nPakai2>10){
             nLevel2=10;
             nPakai3=nPakai2-10;
@@ -53,19 +63,25 @@ public class RekeningHelper {
             nPakai3=0;
         }
 */
-        nLevel2 = 0;
+/*        nLevel2 = 0;
         if(nPakai2>0){
             nLevel2=nPakai2;
         }
+*/
+
+
+
 
 		rek.setTgk(Tgk);
 		nTarif1 = nLevel1*nTrp1;
 		rek.setTrp1(nTarif1);
 		nTarif2 = nLevel2*nTrp2;
 		rek.setTrp2(nTarif2);
-//		nTarif3 = nLevel3*nTrp3;
-//		rek.setTrp3(nTarif3);
-		nHarga = nTarif1+nTarif2;
+		nTarif3 = nLevel3*nTrp3;
+		rek.setTrp3(nTarif3);
+		nTarif4 = nLevel4*nTrp4;
+		rek.setTrp4(nTarif4);
+		nHarga = nTarif1+nTarif2+nTarif3+nTarif4;
 		
 		rek.setHarga(nHarga);
 		rek.setAdm(nByadm);
@@ -119,7 +135,7 @@ public class RekeningHelper {
 				String Tgk = nf.format(Rek.getTgk());
 				
 				msg = "\n\nPemberitahuan \nPencatatan Meter Air \n";
-		        msg += "PDAM TIRTA MAHAKAM \nKAB KUTAI KARTANEGARA \n\n";
+		        msg += "PUDAM BOYOLALI \nKAB BOYOLALI \n\n";
 		        msg += "Pemakaian Air : \n"+BlThPakai+" \n";
 		        msg += "Pembayaran Rekening : \n"+BlThBayar+" \n\n";
 		        msg += "Nomor Kontrak : "+Idlgn+" \n";

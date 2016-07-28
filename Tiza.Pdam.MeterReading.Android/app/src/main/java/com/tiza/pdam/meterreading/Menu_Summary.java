@@ -209,7 +209,7 @@ public class Menu_Summary extends Fragment {
 					trf.moveToFirst();
 					int Retri = trf.getInt(4);
 					if(isRetri <= 0) Retri = 0;
-					Rek = RekeningHelper.getRpRekening(bc.getIdlgn(), (int)Pakai, trf.getInt(0), trf.getInt(1), trf.getInt(2), trf.getInt(3), Retri, Tgk);		
+					Rek = RekeningHelper.getRpRekening(bc.getIdlgn(), (int)Pakai, trf.getInt(0), trf.getInt(1), trf.getInt(2), trf.getInt(3),trf.getInt(4), Retri, Tgk);
 			        if(prosesSimpan){
 			        	if(setting.getisPrintOtomatis()){
 			        		String RekString = RekeningHelper.getStringRekening(Rek, getActivity());

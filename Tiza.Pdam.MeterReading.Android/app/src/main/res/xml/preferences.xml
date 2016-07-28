@@ -225,6 +225,7 @@
 				<EditTextPreference
 					android:dialogTitle="Masukan Password FTP"
 					android:positiveButtonText="Ok"
+					android:inputType="textPassword"
 					android:key="pref_key_password_ftp"
 					android:title="Password FTP"
 					android:summary="Password untuk masuk ke FTP" android:defaultValue="password.1"/>

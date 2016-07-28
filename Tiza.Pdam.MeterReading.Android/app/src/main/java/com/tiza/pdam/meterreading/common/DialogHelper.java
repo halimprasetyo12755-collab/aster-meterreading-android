@@ -286,6 +286,7 @@ public class DialogHelper {
 	    TextView txtLvl1 = (TextView)vw.findViewById(com.tiza.pdam.meterreading.R.id.txtLvl1);
 	    TextView txtLvl2 = (TextView)vw.findViewById(com.tiza.pdam.meterreading.R.id.txtLvl2);
 	    TextView txtLvl3 = (TextView)vw.findViewById(com.tiza.pdam.meterreading.R.id.txtLvl3);
+		TextView txtLvl4 = (TextView)vw.findViewById(com.tiza.pdam.meterreading.R.id.txtLvl4);
 	    TextView txtAdm = (TextView)vw.findViewById(com.tiza.pdam.meterreading.R.id.txtAdm);
 	    TextView txtRetri = (TextView)vw.findViewById(com.tiza.pdam.meterreading.R.id.txtRetri);
 	    TextView txtMaterai = (TextView)vw.findViewById(com.tiza.pdam.meterreading.R.id.txtMaterai);
@@ -316,6 +317,7 @@ public class DialogHelper {
 	    	txtLvl1.setText("Rp. " + nf.format(Rek.getTrp1()));
 	    	txtLvl2.setText("Rp. " + nf.format(Rek.getTrp2()));
 	    	txtLvl3.setText("Rp. " + nf.format(Rek.getTrp3()));
+			txtLvl4.setText("Rp. " + nf.format(Rek.getTrp4()));
 	    	txtAdm.setText("Rp. " + nf.format(Rek.getAdm()));
 	    	txtRetri.setText("Rp. " + nf.format(Rek.getRetri()));
 	    	txtMaterai.setText("Rp. " + nf.format(Rek.getMaterai()));

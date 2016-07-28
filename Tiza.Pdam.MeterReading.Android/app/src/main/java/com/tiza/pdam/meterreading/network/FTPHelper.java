@@ -8,19 +8,46 @@ import java.io.OutputStream;
 import org.apache.commons.net.ftp.FTP;
 import org.apache.commons.net.ftp.FTPClient;
 import org.apache.commons.net.ftp.FTPReply;
+import java.io.IOException;
 
 import com.tiza.pdam.meterreading.common.DialogHelper;
 
 public class FTPHelper {
 
 	//private static String cFolderFTP = "bacaan";
-	private static String cFolderFTP = "pelayanan";
-	
+	private static String cFolderFTP = "bacameter";
+
+	public static boolean makeDirectories(FTPClient ftpClient, String dirPath)
+			throws IOException {
+		String[] pathElements = dirPath.split("/");
+		if (pathElements != null && pathElements.length > 0) {
+			for (String singleDir : pathElements) {
+				boolean existed = ftpClient.changeWorkingDirectory(singleDir);
+				if (!existed) {
+					boolean created = ftpClient.makeDirectory(singleDir);
+					if (created) {
+						System.out.println("CREATED directory: " + singleDir);
+						ftpClient.changeWorkingDirectory(singleDir);
+					} else {
+						System.out.println("COULD NOT create directory: " + singleDir);
+						return false;
+					}
+				}
+			}
+		}
+		return true;
+	}
+
+
+/*
 	public static String[] sentFTPFile(String Idlgn, boolean isRumah, String BlTh, File cFile, final String username, final String password, String serverAddress, int serverPort){
 		String val[] = new String[2];
 		String Path = cFile.getAbsolutePath();
 		String NmFile = cFile.getName();		
-		
+
+
+
+
 		String cFolderIdlgn = "";
 		if(isRumah){
 			cFolderIdlgn = cFolderFTP + "/" + BlTh + "/" + "/rumah/" + "0"+Idlgn.substring(0,1);
@@ -67,7 +94,85 @@ public class FTPHelper {
 		}
 		return val;
 	}
-	
+*/
+
+	public static String[] sentFTPFile(String Idlgn, boolean isRumah, String BlTh, File cFile, final String username, final String password, String serverAddress, int serverPort){
+		String val[] = new String[2];
+		String Path = cFile.getAbsolutePath();
+		String NmFile = cFile.getName();
+
+		String cFolderIdlgn = "";
+		if(isRumah){
+			cFolderIdlgn = cFolderFTP + "/" + BlTh + "/" + "/rumah/" + "0"+Idlgn.substring(0,1);
+		}else{
+			cFolderIdlgn = cFolderFTP + "/" + BlTh + "/"  + "0"+Idlgn.substring(0,1);
+		}
+
+		//cFolderIdlgn = "bacaan";
+
+		FTPClient mFTPClient = new FTPClient();
+		try {
+			mFTPClient.connect(serverAddress, serverPort);
+			if(!mFTPClient.login(username, password)){
+				val[0] = "0";
+				val[1] = "Login failed, cek Username dan Password FTP";
+			}
+
+			if (FTPReply.isPositiveCompletion(mFTPClient.getReplyCode())) {
+				mFTPClient.setFileType(FTP.BINARY_FILE_TYPE);
+				mFTPClient.enterLocalPassiveMode();
+
+				if(!mFTPClient.changeWorkingDirectory(cFolderIdlgn)) {
+
+					boolean created = makeDirectories(mFTPClient, "/" + cFolderIdlgn);
+
+
+					if (created) {
+
+
+						FileInputStream srcFileStream = new FileInputStream(Path);
+
+						if (!mFTPClient.storeFile(NmFile, srcFileStream)) {
+							val[0] = "0";
+							val[1] = "Gagal Store File " + NmFile + " ke FTP";
+						} else {
+							val[0] = "1";
+							val[1] = "Foto berhasil di kirim";
+						}
+						srcFileStream.close();
+
+
+
+					} else {
+						val[0] = "0";
+						val[1] = "Gagal Buat Folder " + cFolderIdlgn;
+					}
+
+				} else {
+
+					FileInputStream srcFileStream = new FileInputStream(Path);
+
+					if (!mFTPClient.storeFile(NmFile, srcFileStream)) {
+						val[0] = "0";
+						val[1] = "Gagal Store File " + NmFile + " ke FTP";
+					} else {
+						val[0] = "1";
+						val[1] = "Foto berhasil di kirim";
+					}
+					srcFileStream.close();
+				}
+
+			}
+			mFTPClient.logout();
+			mFTPClient.disconnect();
+		} catch (Exception ex) {
+			val[0] = "0";
+			val[1] = ex.toString();
+		}
+		return val;
+	}
+
+
 	public static String[] sentFTPFileLap(File cFile, final String username, final String password, String serverAddress, int serverPort){
 		String val[] = new String[2];
 		String Path = cFile.getAbsolutePath();

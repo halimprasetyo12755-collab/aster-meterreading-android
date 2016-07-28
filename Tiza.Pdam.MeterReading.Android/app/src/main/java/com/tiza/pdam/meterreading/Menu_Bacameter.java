@@ -426,20 +426,33 @@ public class Menu_Bacameter extends Fragment {
 			Cursor plg = db.getSingleCustomer(edIdlgn.getText().toString());
 			if(plg.getCount()>0){
 				plg.moveToFirst();
+
 				txtNama.setText(": "+plg.getString(plg.getColumnIndexOrThrow("NAMA")) + "(" + plg.getString(plg.getColumnIndexOrThrow("AKTIF")) + ")");
 				txtAlamat.setText(": "+plg.getString(plg.getColumnIndexOrThrow("ALAMAT")));
 				txtIdgol.setText(": "+plg.getString(plg.getColumnIndexOrThrow("IDGOL")));
 				txtNoMeter.setText(": "+plg.getString(plg.getColumnIndexOrThrow("NO_METER")));
 				txtBlokRbm.setText(": "+plg.getString(plg.getColumnIndexOrThrow("BLOK"))+"/"+plg.getString(plg.getColumnIndexOrThrow("RBM")));
 				txtTglBeban.setText(": "+plg.getString(plg.getColumnIndexOrThrow("TGL_BEBAN")));
-				txtKiniLalu.setText(": Kini : "+plg.getString(plg.getColumnIndexOrThrow("STAND_BACA"))+", Lalu : "+ plg.getString(plg.getColumnIndexOrThrow("STAND1")));
+
+				String s1 = plg.getString(plg.getColumnIndexOrThrow("IS_READ"));
+//				txtTgk.setText(": "+plg.getString(plg.getColumnIndexOrThrow("IS_READ")));i
+				double m3 = 0;
+				if (s1.equals("1"))
+				{
+					txtKiniLalu.setText(": Kini : "+plg.getString(plg.getColumnIndexOrThrow("STAND_BACA"))+", Lalu : " + plg.getString(plg.getColumnIndexOrThrow("STAND1")));
+					m3 = (int) plg.getDouble(plg.getColumnIndexOrThrow("STAND_BACA")) - (int) plg.getDouble(plg.getColumnIndexOrThrow("STAND1"));
+					txtPakai.setText(": "+String.valueOf(m3)+" m3");
+				}
+				else
+				{
+					txtKiniLalu.setText(": Kini : - , Lalu : " );
+					txtPakai.setText(": 0");
+				}
 
                 // selipkan nilai utk mendapatkan stand lama
                 intStandLama = Integer.parseInt(plg.getString(plg.getColumnIndexOrThrow("STAND1"))) ;
 
 				txtCtt.setText(": " + plg.getString(plg.getColumnIndexOrThrow("KD_BACA")));
-				double m3 = (int)plg.getDouble(plg.getColumnIndexOrThrow("STAND_BACA"))-(int)plg.getDouble(plg.getColumnIndexOrThrow("STAND1"));
-				txtPakai.setText(": "+String.valueOf(m3)+" m3");
 				txtTglBaca.setText(": "+plg.getString(plg.getColumnIndexOrThrow("TGL_BACA")));
 				//txtTagihan.setText("Rp. - ");
 				TglBeban = plg.getString(plg.getColumnIndexOrThrow("TGL_BEBAN"));
@@ -516,7 +529,7 @@ public class Menu_Bacameter extends Fragment {
 		if(trf.moveToFirst()){
 			int Retri = trf.getInt(4);
 			if(isRetri <= 0) Retri = 0;
-			Rek = RekeningHelper.getRpRekening(edIdlgn.getText().toString(), (int)Pakai, trf.getInt(0), trf.getInt(1), trf.getInt(2), trf.getInt(3), Retri, Tgk);
+			Rek = RekeningHelper.getRpRekening(edIdlgn.getText().toString(), (int)Pakai, trf.getInt(0), trf.getInt(1), trf.getInt(2), trf.getInt(3),trf.getInt(4), Retri, Tgk);
 			NumberFormat nf = NumberFormat.getInstance();
 			setUnderlineText("Rp. " + nf.format(Rek.getTotal()),txtTagihan);
 		}

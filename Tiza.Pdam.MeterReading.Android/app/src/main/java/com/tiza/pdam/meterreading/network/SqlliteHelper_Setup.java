@@ -80,6 +80,7 @@ public class SqlliteHelper_Setup {
 		String Pesan = "";
 		try {
 			db.open();
+			db.emptyTarif();
 			JSONArray json_array = new JSONArray(JSONData);
 			if(json_array.length() > 0){
 				for (int i = 0; i< json_array.length(); i++)
@@ -96,9 +97,12 @@ public class SqlliteHelper_Setup {
 					int BB3 = c.getInt("bb3");
 					int BA3 = c.getInt("ba3");
 					int TRP3 = c.getInt("trp3");
+					int BB4 = c.getInt("bb4");
+					int BA4 = c.getInt("ba4");
+					int TRP4 = c.getInt("trp4");
 					int BTETAP = c.getInt("btetap");
-					int BLAIN = c.getInt("blain");				
-					db.insertTarif(KODE, NAMA, BB1, BA1, TRP1, BB2, BA2, TRP2, BB3, BA3, TRP3, BTETAP, BLAIN);				
+					int BLAIN = c.getInt("blain");
+					db.insertTarif(KODE, NAMA, BB1, BA1, TRP1, BB2, BA2, TRP2, BB3, BA3, TRP3, BB4,BA4,TRP4,BTETAP, BLAIN);
 				}
 			}
 			db.close();

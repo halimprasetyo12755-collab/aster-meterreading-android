@@ -6,6 +6,7 @@ public class Rekening {
 	private int Trp1;
 	private int Trp2;
 	private int Trp3;
+	private int Trp4;
 	private int Harga;
 	private int Adm;
 	private int Retri;
@@ -31,6 +32,12 @@ public class Rekening {
 	}
 	public void setTrp3(int trp3) {
 		Trp3 = trp3;
+	}
+	public int getTrp4() {
+		return Trp4;
+	}
+	public void setTrp4(int trp4) {
+		Trp4 = trp4;
 	}
 	public int getHarga() {
 		return Harga;

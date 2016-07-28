@@ -150,7 +150,7 @@ public class Db_Helper {
 	}
 	
 	public Cursor getKomponenTarif(String Idgol){
-		return db.rawQuery("SELECT TRP1,TRP2,TRP3,BTETAP,BLAIN FROM TARIF WHERE KODE='"+Idgol+"'", null);
+		return db.rawQuery("SELECT TRP1,TRP2,TRP3,TRP4,BTETAP,BLAIN FROM TARIF WHERE KODE='"+Idgol+"'", null);
 	}
 	
 	public void InsertLog(String IDLGN,String Tgl,String Ket,String Jns){
@@ -240,6 +240,7 @@ public class Db_Helper {
 	
 	public long insertTarif(String KODE,String NAMA,int BB1, int BA1, int TRP1,
 			int BB2, int BA2, int TRP2,int BB3, int BA3, int TRP3,
+			int BB4, int BA4, int TRP4,
 			int BTETAP,int BLAIN){
 		
 		ContentValues cv = new ContentValues();
@@ -254,6 +255,9 @@ public class Db_Helper {
 		cv.put("BB3", BB3);
 		cv.put("BA3", BA3);
 		cv.put("TRP3", TRP3);
+		cv.put("BB4", BB4);
+		cv.put("BA4", BA4);
+		cv.put("TRP4", TRP4);
 		cv.put("BTETAP", BTETAP);
 		cv.put("BLAIN", BLAIN);
 		return db.insert("TARIF", null, cv);
