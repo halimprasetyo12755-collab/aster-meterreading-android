@@ -529,7 +529,7 @@ public class Menu_Bacameter extends Fragment {
 		if(trf.moveToFirst()){
 			int Retri = trf.getInt(4);
 			if(isRetri <= 0) Retri = 0;
-			Rek = RekeningHelper.getRpRekening(edIdlgn.getText().toString(), (int)Pakai, trf.getInt(0), trf.getInt(1), trf.getInt(2), trf.getInt(3),trf.getInt(4), Retri, Tgk);
+			Rek = RekeningHelper.getRpRekening(edIdlgn.getText().toString(), (int)Pakai, Idgol, trf.getInt(0), trf.getInt(1), trf.getInt(2), trf.getInt(3),trf.getInt(4), Retri, Tgk);
 			NumberFormat nf = NumberFormat.getInstance();
 			setUnderlineText("Rp. " + nf.format(Rek.getTotal()),txtTagihan);
 		}

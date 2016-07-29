@@ -84,6 +84,7 @@ public class Menu_Meter extends Fragment {
                                 if (iTemp < iStand)
                                 {
                                     DialogHelper.ShowDialog("ERROR_STAND", "Angka meter tidak boleh lebih kecil dari stand lalu !", getActivity());
+									switchToFotoRumah();
                                 }
                                 else
                                 {

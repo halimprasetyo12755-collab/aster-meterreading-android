@@ -8,7 +8,7 @@ import android.database.Cursor;
 
 public class RekeningHelper {
 
-	public static Rekening getRpRekening(String Idlgn, int nPakai, int nTrp1, int nTrp2, int nTrp3,int nTrp4,
+	public static Rekening getRpRekening(String Idlgn, int nPakai, String idgol,int nTrp1, int nTrp2, int nTrp3,int nTrp4,
 			int nByadm, int nBersih, int Tgk){
 		Rekening rek = new Rekening();
 		rek.setIdlgn(Idlgn);
@@ -33,13 +33,38 @@ public class RekeningHelper {
 			nPakai3=0;
 		}
 
+// check if idGol = 1 (Sosial Umum) it will produce account calculation
+
+		if(idgol.equals("1")) {
+			if(nPakai3>10){
+				nLevel3=50;
+				nPakai4=nPakai3-50;
+			}else{
+				nLevel3=nPakai3;
+				nPakai4=0;
+			}
+		}
+		else
+		{
+			if(nPakai3>10){
+				nLevel3=10;
+				nPakai4=nPakai3-10;
+			}else{
+				nLevel3=nPakai3;
+				nPakai4=0;
+			}
+		}
+
+
+/*
 		if(nPakai3>10){
-			nLevel3=50;
-			nPakai4=nPakai3-50;
+			nLevel3=10;
+			nPakai4=nPakai3-10;
 		}else{
 			nLevel3=nPakai3;
 			nPakai4=0;
 		}
+*/
 
 
 		if(nPakai4>0){

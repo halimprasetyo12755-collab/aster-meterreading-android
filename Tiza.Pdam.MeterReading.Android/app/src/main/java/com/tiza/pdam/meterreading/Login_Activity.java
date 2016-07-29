@@ -121,9 +121,9 @@ public class Login_Activity extends SherlockActivity {
 		InputStream is = null;
 		String Ip_Address = "";
 		if(Koneksi.equals("internet")){
-			Ip_Address = "tiza-solution.ddns.net";
+//			Ip_Address = "tiza-solution.ddns.net";
 			//Ip_Address = "103.229.162.11";
-//			Ip_Address = "36.82.105.84";
+			Ip_Address = "36.82.105.84";
 		}else{
 			Ip_Address = "192.168.1.3";
 		}
@@ -161,9 +161,9 @@ public class Login_Activity extends SherlockActivity {
 		InputStream is = null;
 		String Ip_Address = "";
 		if(Koneksi.equals("internet")){
-			Ip_Address = "tiza-solution.ddns.net";
+//			Ip_Address = "tiza-solution.ddns.net";
 			//Ip_Address = "103.229.162.11";
-//			Ip_Address = "36.82.105.84";
+			Ip_Address = "36.82.105.84";
 		}else{
 			Ip_Address = "192.168.1.3";
 		}

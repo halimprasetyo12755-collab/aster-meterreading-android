@@ -159,8 +159,9 @@ public class TransferLaporan {
 	        	if(KirimData[0]=="1"){
 	        		File cFile = new File(Environment.getExternalStorageDirectory() + "/" + CameraHelper.FolderUtama + "/Laporan/" + NmFoto);
 	        		String[] FTPMsg = FTPHelper.sentFTPFileLap(cFile, UserFtp, PwdFtp, IpFtp, Integer.parseInt(PortFtp));
-	        		KirimData[1] = KirimData[1] + "FTP Message : " + FTPMsg[1];	        	
-	        	}
+//	        		KirimData[1] = KirimData[1] + "FTP Message : " + FTPMsg[1];
+					KirimData[1] = "FTP Message : " + FTPMsg[1];
+				}
 	        	return KirimData;
 	        }
 
