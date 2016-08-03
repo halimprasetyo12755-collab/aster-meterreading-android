@@ -52,8 +52,8 @@
     
     <string-array name="download_array">
         <item>Data Baca Meter</item>
-        <item>Data Cek Ulang</item>
-        <item>Data Potensial</item>
+<!--        <item>Data Cek Ulang</item>
+        <item>Data Potensial</item>-->
     </string-array>
     
      <string-array name="list_bulan">
@@ -73,8 +73,8 @@
     
     <string-array name="list_progress1">
         <item>Baca Meter</item>
-        <item>Cek Ulang</item>
-        <item>Potensial</item>
+<!--        <item>Cek Ulang</item>
+        <item>Potensial</item>-->
     </string-array>
     
     <string-array name="upload_krit">

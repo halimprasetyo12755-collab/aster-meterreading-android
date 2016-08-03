@@ -75,6 +75,7 @@ public class Menu_Progress extends Fragment {
 		txtTotal = (TextView)view.findViewById(R.id.txtTotal);
 		
 		spinRbm = (Spinner)view.findViewById(R.id.spinRbm);
+		spinRbm.setEnabled(false);
 		spinRbm.setOnItemSelectedListener(new OnItemSelectedListener(){
 
 			@Override
