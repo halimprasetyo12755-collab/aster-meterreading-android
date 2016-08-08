@@ -104,10 +104,18 @@ public class Menu_Download extends Fragment {
 			public void onClick(View arg0) {
 				// TODO Auto-generated method stub
 				String Pil = "1";
-				String zona = spinnerZona.getSelectedItem().toString();
-				//DialogHelper.ShowDialog("TES","download_beban_baca.php?pm="+account.getKodePmByAccount()+"&pil="+Pil+"&tgl="+DialogHelper.getyyyymmdd(), getActivity());
-				networkHelp.StartdownloadData("download_beban_baca.php?pm="+zona+"&pil="+Pil+"&tgl="+DialogHelper.flipTgl(edTxtDate.getText().toString()),1,checkBoxDel.isChecked());
+
+				if (spinnerZona.getCount() == 0){
+					showHasilDownload("Tidak ada zona terpilih");
+				}
+				else
+				{
+					String zona = spinnerZona.getSelectedItem().toString();
+					//DialogHelper.ShowDialog("TES","download_beban_baca.php?pm="+account.getKodePmByAccount()+"&pil="+Pil+"&tgl="+DialogHelper.getyyyymmdd(), getActivity());
+					networkHelp.StartdownloadData("download_beban_baca.php?pm="+zona+"&pil="+Pil+"&tgl="+DialogHelper.flipTgl(edTxtDate.getText().toString()),1,checkBoxDel.isChecked());
 //				networkHelp.StartdownloadData("download_beban_baca.php?pm="+Pil+"&tgl="+DialogHelper.flipTgl(edTxtDate.getText().toString()),1,checkBoxDel.isChecked());
+				}
+
 			}
 			
 		});
