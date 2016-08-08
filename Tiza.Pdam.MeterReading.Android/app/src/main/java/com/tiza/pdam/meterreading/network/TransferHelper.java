@@ -27,17 +27,21 @@ import org.json.JSONObject;
 
 import com.jeremyfeinstein.slidingmenu.lib.app.SlidingFragmentActivity;
 import com.tiza.pdam.meterreading.common.CameraHelper;
+import com.tiza.pdam.meterreading.common.DeviceInfo;
 import com.tiza.pdam.meterreading.common.DialogHelper;
 import com.tiza.pdam.meterreading.common.SettingHelper;
 import com.tiza.pdam.meterreading.database.Db_Helper;
+import com.tiza.pdam.meterreading.common.DeviceInfo;
 
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
+import android.bluetooth.BluetoothClass;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.database.Cursor;
 import android.os.AsyncTask;
 import android.os.Environment;
+import android.view.DragEvent;
 
 public class TransferHelper {
 
@@ -139,6 +143,7 @@ public class TransferHelper {
 	}
 	
 	public String[] doSyncBulk(Cursor c,boolean isInternet, boolean Progress){
+		DeviceInfo di = new DeviceInfo(this.context);
 		setNetworkSetting(isInternet);
 		String[] val = new String[2];
 		int JmlData = 0;
@@ -162,9 +167,11 @@ public class TransferHelper {
 				String St = c.getString(7);
 				String KodeRead = DialogHelper.getKodeString(Integer.parseInt(St));
 				String cRbm = c.getString(8);
-				
+				String deviceName = di.getDeviceName();
+				String deviceImei = di.getDeviceImei();
+				String devicePhoneNo = di.getDevicePhoneNo();
 				if(Progress) setPesanDialog("Uploading Data... (" + Idlgn + ")");
-				String[] PesanJson = this.doUploadHasilBaca(Idlgn, BlTh, Stand, KdCtt, Pm, TgCtt, Koord_x, Koord_y, St, cRbm);
+				String[] PesanJson = this.doUploadHasilBaca(Idlgn, BlTh, Stand, KdCtt, Pm, TgCtt, Koord_x, Koord_y, St, cRbm,deviceName,deviceImei,devicePhoneNo);
 
 				if(PesanJson[0] == "1"){
 					try {
@@ -293,7 +300,8 @@ public class TransferHelper {
 	}	
 	
 	private String[] doUploadHasilBaca(String Idlgn, String Blth, String Stand,
-			String KdCtt, String Pm, String TglCtt, String Posx, String Posy, String st, String cRbm){
+			String KdCtt, String Pm, String TglCtt, String Posx, String Posy, String st, String cRbm,String deviceName,
+									   String deviceImei, String devicePhoneNo){
 		String[] val = new String[2];
 		InputStream is = null;
 		try {
@@ -316,8 +324,11 @@ public class TransferHelper {
 		        params.add(new BasicNameValuePair("posy", Posy));
 		        params.add(new BasicNameValuePair("st", st));
 		        params.add(new BasicNameValuePair("crbm", cRbm));
-		        
-		        OutputStream os = conn.getOutputStream();
+				params.add(new BasicNameValuePair("dname", deviceName));
+				params.add(new BasicNameValuePair("dimei", deviceImei));
+				params.add(new BasicNameValuePair("dphoneno", devicePhoneNo));
+
+			OutputStream os = conn.getOutputStream();
 		        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
 		        writer.write(getQuery(params));
 		        writer.close();
