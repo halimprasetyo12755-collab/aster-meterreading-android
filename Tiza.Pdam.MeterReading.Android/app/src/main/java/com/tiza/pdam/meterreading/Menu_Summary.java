@@ -218,7 +218,7 @@ public class Menu_Summary extends Fragment {
 			        	}
 					}else{
 						NumberFormat nf = NumberFormat.getInstance();
-						txtStand.setText(": " +bc.getStand() + "-" + plg.getDouble(plg.getColumnIndex("STAND1")) + "(" + String.valueOf(Pakai) + " m3)");
+						txtStand.setText(": " + Integer.parseInt(bc.getStand()) + "-" + plg.getInt(plg.getColumnIndex("STAND1")) + "(" + String.valueOf(Pakai) + " m3)");
 						setUnderlineText("Rp. " + nf.format(Rek.getTotal()), txtTagihan);
 						txtTagihan.setOnClickListener(new OnClickListener(){
 
