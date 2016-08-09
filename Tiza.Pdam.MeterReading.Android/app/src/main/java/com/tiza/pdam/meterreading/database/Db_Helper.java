@@ -174,7 +174,7 @@ public class Db_Helper {
 	}
 	
 	public Cursor getCustForTransfer(String Filter){
-		return db.rawQuery("SELECT IDLGN,STAND_BACA,BLTH,PM_BACA,KD_BACA,TGL_BACA,KOORD_BACA,ST,RBM FROM CUSTOMER " + Filter, null);
+		return db.rawQuery("SELECT IDLGN,STAND_BACA,BLTH,PM_BACA,KD_BACA,TGL_BACA,KOORD_BACA,ST,RBM,STAND1 FROM CUSTOMER " + Filter, null);
 	}
 	
 	public int getJmlCust(String Filter){

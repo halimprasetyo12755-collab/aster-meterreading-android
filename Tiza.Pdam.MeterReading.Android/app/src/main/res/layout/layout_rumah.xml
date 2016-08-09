@@ -45,8 +45,16 @@
 		            android:text="@string/txtAmbilKoord" />
             </LinearLayout>
 
-       
-        <ImageView
+
+			<TextView
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:textAppearance="?android:attr/textAppearanceSmall"
+				android:id="@+id/txtSatellite"
+				android:layout_gravity="center_horizontal"
+				android:visibility="invisible" />
+
+			<ImageView
             android:id="@+id/imgRumah"
             android:contentDescription="@string/txtImageView"
             android:layout_width="@dimen/imgWidth"

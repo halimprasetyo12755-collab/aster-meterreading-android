@@ -11,7 +11,11 @@ public class SettingHelper {
 	public int getUrutanBaca() {
 		return Integer.parseInt(sharedPref.getString("pref_key_urut_baca", "1"));
 	}
-	
+
+	public boolean getKoordinatePerlu(){
+		return sharedPref.getBoolean("pref_key_activate_gps", true);
+	}
+
 	public boolean getisPrintOtomatis() {
 		return sharedPref.getBoolean("pref_key_print_otomatis", true);
 	}

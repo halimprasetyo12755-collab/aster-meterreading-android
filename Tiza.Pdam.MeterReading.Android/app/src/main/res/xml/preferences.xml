@@ -52,6 +52,13 @@
 			android:summary="Konfigurasi lokasi penyimpanan foto"/>
 
 		<CheckBoxPreference
+			android:key="pref_key_activate_gps"
+			android:summary="Koordinat Diperlukan"
+			android:defaultValue="true"
+			android:title="Koordinat Diambil" />
+
+
+		<CheckBoxPreference
 			android:key="pref_key_compress"
 			android:summary="Kompres Foto Meter dan Rumah"
 			android:defaultValue="true"

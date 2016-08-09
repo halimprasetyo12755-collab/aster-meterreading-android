@@ -8,6 +8,7 @@ import com.tiza.pdam.meterreading.common.SettingHelper;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.location.GpsSatellite;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
@@ -37,6 +38,7 @@ public class Menu_Rumah extends Fragment implements LocationListener {
 	private SettingHelper settingHelper;	
 	protected LocationManager locationManager;
 	protected LocationListener locationListener;
+	private TextView txtSatellite;
 	
 	@Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, 
@@ -50,14 +52,18 @@ public class Menu_Rumah extends Fragment implements LocationListener {
 		btnKoord = (Button)view.findViewById(R.id.btnKoord);
 		txtLog = (TextView)view.findViewById(R.id.txtLog);
 		settingHelper = new SettingHelper(getActivity());
-		btnKoord.setOnClickListener(new OnClickListener(){
+		if (settingHelper.getKoordinatePerlu())
+		{
+			btnKoord.setOnClickListener(new OnClickListener(){
 
-			@Override
-			public void onClick(View arg0) {
-				startGetLocation();
-			}
-			
-		});
+				@Override
+				public void onClick(View arg0) {
+					startGetLocation();
+				}
+
+			});
+		}
+		txtSatellite = (TextView)view.findViewById(R.id.txtSatellite);
 		
 		btnFotoRumahUlang.setOnClickListener(new OnClickListener(){
 
@@ -75,18 +81,32 @@ public class Menu_Rumah extends Fragment implements LocationListener {
 
 			@Override
 			public void onClick(View arg0) {
-				if(edtKoordinat.getText().length() > 0){
-					if(!settingHelper.getIsRumahOptional()){
-						if(!cam.isImageExist(bc.getIdlgn(), bc.getPm(), "R", bc.getKode(), bc.getBlTh())){
-							DialogHelper.ShowDialog("ERROR_FOTO", "Foto Rumah Belum Diambil!", getActivity());
-						}else{
+				if (settingHelper.getKoordinatePerlu()) {
+					if (edtKoordinat.getText().length() > 0) {
+						if (!settingHelper.getIsRumahOptional()) {
+							if (!cam.isImageExist(bc.getIdlgn(), bc.getPm(), "R", bc.getKode(), bc.getBlTh())) {
+								DialogHelper.ShowDialog("ERROR_FOTO", "Foto Rumah Belum Diambil!", getActivity());
+							} else {
+								switchToSummary();
+							}
+						} else {
 							switchToSummary();
 						}
-					}else{
+					} else {
+						DialogHelper.ShowDialog("ERROR_KOORDINAT", "Koordinat Belum Didapat!", getActivity());
+					}
+				}
+				else
+				{
+					if (!settingHelper.getIsRumahOptional()) {
+						if (!cam.isImageExist(bc.getIdlgn(), bc.getPm(), "R", bc.getKode(), bc.getBlTh())) {
+							DialogHelper.ShowDialog("ERROR_FOTO", "Foto Rumah Belum Diambil!", getActivity());
+						} else {
+							switchToSummary();
+						}
+					} else {
 						switchToSummary();
 					}
-				}else{
-					DialogHelper.ShowDialog("ERROR_KOORDINAT", "Koordinat Belum Didapat!", getActivity());
 				}
 			}
 			
@@ -101,7 +121,10 @@ public class Menu_Rumah extends Fragment implements LocationListener {
 			}
 			
 		});
-		locationManager = (LocationManager) getActivity().getSystemService(Context.LOCATION_SERVICE);
+		if (settingHelper.getKoordinatePerlu())
+		{
+			locationManager = (LocationManager) getActivity().getSystemService(Context.LOCATION_SERVICE);
+		}
 		return view;
 	}
 	
@@ -110,9 +133,23 @@ public class Menu_Rumah extends Fragment implements LocationListener {
 		Menu_Summary newFragment = new Menu_Summary();
 		layout_Helper.switchContentWithBackStack(newFragment, "Menu_Summary");
 	}
-	
+
+	private int getNumberOfSatellites(){
+		int satellites = 0;
+		int satellitesInFix = 0;
+		int timetofix = locationManager.getGpsStatus(null).getTimeToFirstFix();
+		for (GpsSatellite sat : locationManager.getGpsStatus(null).getSatellites()) {
+			if(sat.usedInFix()) {
+				satellitesInFix++;
+			}
+			satellites++;
+		}
+		return satellites;
+	}
+
 	private void startGetLocation(){
 		//Toast.makeText(getActivity(), "Mulai Mencari Koordinat", Toast.LENGTH_SHORT).show();
+
 		txtLog.setText("Mulai Mencari Koordinat...!");
 		boolean isGPSEnabled = locationManager
                 .isProviderEnabled(LocationManager.GPS_PROVIDER);
@@ -161,7 +198,9 @@ public class Menu_Rumah extends Fragment implements LocationListener {
         			}
         		}
         	}
-        }
+			txtSatellite.setText("Jumlah Satelit : " + ((Integer) getNumberOfSatellites()).toString());
+
+		}
 	}
 	
 //	private void setCurrentFragment(){
@@ -177,12 +216,15 @@ public class Menu_Rumah extends Fragment implements LocationListener {
         super.onStart();
     	bc = new Data_Bacaan(getActivity());
     	cam = new CameraHelper(getActivity());
-    	if(bc.getKoordinat().length()>0){
-    		edtKoordinat.setText(bc.getKoordinat());
-    	}else{
-    		startGetLocation();
-    	}
-    	
+		if (settingHelper.getKoordinatePerlu())
+		{
+			if(bc.getKoordinat().length()>0){
+				edtKoordinat.setText(bc.getKoordinat());
+			}else{
+				startGetLocation();
+			}
+
+		}
     	cam.showPicture(bc.getIdlgn(), bc.getPm(), "R", bc.getKode(), bc.getBlTh(), imgRmh);
 	}
 

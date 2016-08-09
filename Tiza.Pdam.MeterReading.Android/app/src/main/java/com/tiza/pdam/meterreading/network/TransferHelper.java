@@ -154,7 +154,7 @@ public class TransferHelper {
 			boolean Dt = false,Mtr = false ,Rmh = false;;
 			c.moveToFirst();
 			while (c.isAfterLast() == false) { 
-					
+
 				String Idlgn = c.getString(0);
 				String Stand = c.getString(1);
 				String BlTh = c.getString(2);
@@ -162,16 +162,28 @@ public class TransferHelper {
 				String KdCtt = c.getString(4);
 				String TgCtt = c.getString(5);
 				String Koord = c.getString(6);
-				String Koord_x = Koord.split(",")[0];
-				String Koord_y = Koord.split(",")[1];
+				String Koord_x;
+				String Koord_y;
+				if(settingHelper.getKoordinatePerlu())
+				{
+					Koord_x = Koord.split(",")[0];
+					Koord_y = Koord.split(",")[1];
+
+				}
+				else
+				{
+					Koord_x = "";
+					Koord_y = "";
+				}
 				String St = c.getString(7);
 				String KodeRead = DialogHelper.getKodeString(Integer.parseInt(St));
 				String cRbm = c.getString(8);
+				String Stand2 = c.getString(9);
 				String deviceName = di.getDeviceName();
 				String deviceImei = di.getDeviceImei();
 				String devicePhoneNo = di.getDevicePhoneNo();
 				if(Progress) setPesanDialog("Uploading Data... (" + Idlgn + ")");
-				String[] PesanJson = this.doUploadHasilBaca(Idlgn, BlTh, Stand, KdCtt, Pm, TgCtt, Koord_x, Koord_y, St, cRbm,deviceName,deviceImei,devicePhoneNo);
+				String[] PesanJson = this.doUploadHasilBaca(Idlgn, BlTh, Stand, KdCtt, Pm, TgCtt, Koord_x, Koord_y, St, cRbm,deviceName,deviceImei,devicePhoneNo,Stand2);
 
 				if(PesanJson[0] == "1"){
 					try {
@@ -301,7 +313,7 @@ public class TransferHelper {
 	
 	private String[] doUploadHasilBaca(String Idlgn, String Blth, String Stand,
 			String KdCtt, String Pm, String TglCtt, String Posx, String Posy, String st, String cRbm,String deviceName,
-									   String deviceImei, String devicePhoneNo){
+									   String deviceImei, String devicePhoneNo,String stand2){
 		String[] val = new String[2];
 		InputStream is = null;
 		try {
@@ -327,6 +339,9 @@ public class TransferHelper {
 				params.add(new BasicNameValuePair("dname", deviceName));
 				params.add(new BasicNameValuePair("dimei", deviceImei));
 				params.add(new BasicNameValuePair("dphoneno", devicePhoneNo));
+				params.add(new BasicNameValuePair("stand2",stand2 ));
+
+
 
 			OutputStream os = conn.getOutputStream();
 		        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
