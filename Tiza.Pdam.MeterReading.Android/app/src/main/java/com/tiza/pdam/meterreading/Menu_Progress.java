@@ -17,6 +17,7 @@ import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.AdapterView.OnItemSelectedListener;
 import android.widget.TextView;
+import android.widget.Toast;
 
 public class Menu_Progress extends Fragment {
 
@@ -131,27 +132,60 @@ public class Menu_Progress extends Fragment {
 	}
 	
 	private void showListPelanggan(int isread, int istrans){
-		String St = String.valueOf(spinKrit.getSelectedItemPosition()+1);
-		String Filter = "";
-		
-		switch(Integer.parseInt(St)){
-		case 1:
-			String Rbm = spinRbm.getSelectedItem().toString().split("-")[0].trim();
-			Filter = "WHERE IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND RBM='"+Rbm+"' AND ST="+St;
-			break;
-		case 2:
-			String Blok = spinRbm.getSelectedItem().toString().split("-")[0].trim();
-			Filter = "WHERE IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND BLOK='"+Blok+"' AND ST="+St;
-			break;
-		case 3:
-			Filter = "WHERE IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND ST="+St;
-			break;
+		try
+		{
+			String St = String.valueOf(spinKrit.getSelectedItemPosition()+1);
+			String Filter = "";
+
+
+
+			switch(Integer.parseInt(St)){
+				case 1:
+					String Rbm = spinRbm.getSelectedItem().toString().split("-")[0].trim();
+					Filter = "WHERE IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND ST="+St;
+					break;
+				case 2:
+					String Blok = spinRbm.getSelectedItem().toString().split("-")[0].trim();
+					Filter = "WHERE IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND BLOK='"+Blok+"' AND ST="+St;
+					break;
+				case 3:
+					Filter = "WHERE IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND ST="+St;
+					break;
+			}
+			Intent intent = new Intent(getActivity(), Menu_list_blok.class);
+			intent.putExtra("FILTER", Filter);
+			startActivityForResult(intent, 6);
+
 		}
-		Intent intent = new Intent(getActivity(), Menu_List_Customer.class);
-        intent.putExtra("FILTER", Filter);
-        startActivityForResult(intent, 6);
+		catch (Exception ex)
+		{
+			String s = ex.getMessage();
+		}
 	}
-	
+
+//	private void showListPelanggan(int isread, int istrans,String blok){
+//		String St = String.valueOf(spinKrit.getSelectedItemPosition()+1);
+//		String Filter = "";
+//
+//		switch(Integer.parseInt(St)){
+//			case 1:
+//				String Rbm = spinRbm.getSelectedItem().toString().split("-")[0].trim();
+//				Filter = "WHERE SUBSTRING(IDLGN,0,4) = "+ blok + " IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND RBM='"+Rbm+"' AND ST="+St;
+//				break;
+//			case 2:
+//				String Blok = spinRbm.getSelectedItem().toString().split("-")[0].trim();
+//				Filter = "WHERE IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND BLOK='"+Blok+"' AND ST="+St;
+//				break;
+//			case 3:
+//				Filter = "WHERE IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND ST="+St;
+//				break;
+//		}
+//		Intent intent = new Intent(getActivity(), Menu_List_Customer.class);
+//		intent.putExtra("FILTER", Filter);
+//		startActivityForResult(intent, 6);
+//	}
+
+
 	private void setSpinnerRbm(int Pil){		
 		try{
 			List<String> lables = null;

@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.tiza.pdam.meterreading"
     android:versionCode="12"
-    android:versionName="1.2.1" >
+    android:versionName="1.3.0" >
 
     <uses-sdk
         android:minSdkVersion="11"
@@ -37,6 +37,12 @@
         <meta-data
             android:name="com.google.android.maps.v2.API_KEY"
             android:value="AIzaSyAtgkYYX_3APOAOx6IRN8kDqamcIW_ZfE0" />
+        <activity
+            android:name=".Menu_list_blok"
+            android:configChanges="orientation"
+            android:screenOrientation="portrait"
+            android:label="@string/app_name" >
+        </activity>
 
         <activity
             android:name=".Menu_List_Customer"

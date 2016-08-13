@@ -186,7 +186,13 @@ public class Db_Helper {
 			return 0;
 		}
 	}
-	
+
+	public Cursor getBlokCount(String filter)
+	{
+			Cursor cur = db.rawQuery("SELECT SUBSTR(IDLGN,1,4) AS _id, COUNT(*) AS JUMLAH ,IS_READ,IS_TRANSFER FROM CUSTOMER " + filter + " GROUP BY SUBSTR(IDLGN,1,4),IS_READ,IS_TRANSFER",null);
+			return cur;
+	}
+
 	public Cursor getSingleCustomer(String IDLGN){
 		return db.rawQuery("SELECT * FROM CUSTOMER WHERE IDLGN='"+IDLGN+"'", null);
 	}
