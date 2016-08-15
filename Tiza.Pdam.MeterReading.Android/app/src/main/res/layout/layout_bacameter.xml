@@ -16,7 +16,7 @@
              android:layout_height="match_parent"
              android:layout_weight="0.98"
              android:hint="@string/masukan_no_pelanggan"
-             android:inputType="number">
+             android:inputType="phone">
 
              <requestFocus />
          </EditText>

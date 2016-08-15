@@ -47,6 +47,8 @@ public class Menu_list_blok extends ListActivity implements OnQueryTextListener 
         return false;
     }
 
+
+
 /*
     private void setupSearchView(MenuItem searchItem) {
 
@@ -103,12 +105,11 @@ public class Menu_list_blok extends ListActivity implements OnQueryTextListener 
 
     @Override
     public void onListItemClick(ListView l, View v, int position, long id) {
-/*        String vId = ((TextView) v.findViewById(R.id.txtIdlgnList)).getText().toString();
-        Intent intentMessage=new Intent();
-        intentMessage.putExtra("IDLGN",vId);
-        setResult(1,intentMessage);
-        finish();
-*/
+        String xId = ((TextView) v.findViewById(R.id.txtBlok)).getText().toString();
+        showListPelanggan(xId);
+
+        //finish();
+
     }
 
     @Override
@@ -120,6 +121,26 @@ public class Menu_list_blok extends ListActivity implements OnQueryTextListener 
             currentFilter = cFilter;
             showList(cFilter);
         }
+    }
+
+    private void showListPelanggan(String blok){
+        try
+        {
+            String cFilter = currentFilter;
+            cFilter = cFilter + " AND SUBSTR(IDLGN,1,4) = '" + blok +"'";
+
+            Intent intent = new Intent(this, Menu_List_Customer.class);
+            intent.putExtra("FILTER", cFilter);
+            intent.putExtra("BLOK", blok);
+            startActivityForResult(intent, 1);
+
+        }
+        catch (Exception ex)
+        {
+            String s = ex.getMessage();
+        }
+
+
     }
 
     @SuppressWarnings("deprecation")

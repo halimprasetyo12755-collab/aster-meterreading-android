@@ -156,6 +156,7 @@ public class Menu_Progress extends Fragment {
 			intent.putExtra("FILTER", Filter);
 			startActivityForResult(intent, 6);
 
+
 		}
 		catch (Exception ex)
 		{

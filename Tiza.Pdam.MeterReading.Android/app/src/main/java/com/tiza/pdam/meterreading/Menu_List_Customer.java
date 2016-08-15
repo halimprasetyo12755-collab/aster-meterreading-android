@@ -29,6 +29,7 @@ public class Menu_List_Customer extends ListActivity implements OnQueryTextListe
 	private SimpleCursorAdapter adapter;
 	private SearchView mSearchView;
 	private String currentFilter = "";
+	private String blok = "";
 	private Cursor cursor;
 	
 	@Override
@@ -92,7 +93,7 @@ public class Menu_List_Customer extends ListActivity implements OnQueryTextListe
 	@Override
 	public void onListItemClick(ListView l, View v, int position, long id) {
 		String vId = ((TextView) v.findViewById(R.id.txtIdlgnList)).getText().toString();
-		Intent intentMessage=new Intent();
+		Intent intentMessage=new Intent(this, Menu_Bacameter.class);
         intentMessage.putExtra("IDLGN",vId);
         setResult(1,intentMessage);
         finish();
@@ -104,7 +105,9 @@ public class Menu_List_Customer extends ListActivity implements OnQueryTextListe
 		Intent intent = getIntent();
 		if(intent != null){
 			String cFilter = intent.getStringExtra("FILTER");
+			String cBlok = intent.getStringExtra("BLOK");
 			currentFilter = cFilter;
+			blok = cBlok;
 			showList(cFilter);
 		}
 	}
@@ -136,13 +139,23 @@ public class Menu_List_Customer extends ListActivity implements OnQueryTextListe
 	        @Override
 	        protected void onPostExecute(String[] msg) {
 	        	if(msg[0]=="1"){
-	        		if(cursor.getCount() > 0){
-			        	Menu_List_Customer.this.setTitle(String.valueOf(cursor.getCount())+" Pelanggan");
-		        		adapter = new SimpleCursorAdapter(Menu_List_Customer.this, R.layout.layout_item_customer, cursor, new String[] { "_id","NAMA" }, new int[] {R.id.txtIdlgnList, R.id.txtNamaList });
-		        		setListAdapter(adapter);
-	        		}else{
-	        			Menu_List_Customer.this.setTitle("Tidak ada pelanggan");
-	        		}
+	        		if (blok ==  "") {
+						if (cursor.getCount() > 0) {
+							Menu_List_Customer.this.setTitle(String.valueOf(cursor.getCount()) + " Pelanggan");
+							adapter = new SimpleCursorAdapter(Menu_List_Customer.this, R.layout.layout_item_customer, cursor, new String[]{"_id", "NAMA"}, new int[]{R.id.txtIdlgnList, R.id.txtNamaList});
+							setListAdapter(adapter);
+						} else {
+							Menu_List_Customer.this.setTitle("Tidak ada pelanggan");
+						}
+					} else {
+						if (cursor.getCount() > 0) {
+							Menu_List_Customer.this.setTitle(String.valueOf(cursor.getCount()) + " Pelanggan dari Blok " + blok);
+							adapter = new SimpleCursorAdapter(Menu_List_Customer.this, R.layout.layout_item_customer, cursor, new String[]{"_id", "NAMA"}, new int[]{R.id.txtIdlgnList, R.id.txtNamaList});
+							setListAdapter(adapter);
+						} else {
+							Menu_List_Customer.this.setTitle("Tidak ada pelanggan");
+						}
+					}
 	        	}else{
 	        		DialogHelper.ShowDialog("ERROR", msg[1], Menu_List_Customer.this);
 	        	}
