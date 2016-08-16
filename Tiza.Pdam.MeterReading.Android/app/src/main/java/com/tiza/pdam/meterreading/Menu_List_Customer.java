@@ -10,6 +10,7 @@ import android.app.SearchableInfo;
 import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
+import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.AsyncTask;
 import android.os.Bundle;
@@ -31,23 +32,23 @@ public class Menu_List_Customer extends ListActivity implements OnQueryTextListe
 	private String currentFilter = "";
 	private String blok = "";
 	private Cursor cursor;
-	
+
 	@Override
     public boolean onCreateOptionsMenu(Menu menu) {
 
 		MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.searchview_in_menu, menu);
-        
+
 		MenuItem searchItem = menu.findItem(R.id.action_search);
 		mSearchView = (SearchView) searchItem.getActionView();
 		setupSearchView(searchItem);
-		return true;	
+		return true;
 	}
-	
+
 	protected boolean isAlwaysExpanded() {
         return false;
     }
-	
+
 	private void setupSearchView(MenuItem searchItem) {
 
         if (isAlwaysExpanded()) {
@@ -73,20 +74,20 @@ public class Menu_List_Customer extends ListActivity implements OnQueryTextListe
 
         mSearchView.setOnQueryTextListener(this);
     }
-	
+
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
 		setTheme(R.style.Theme_Sherlock_Light_DarkActionBar);
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.layout_list_customer);
-		
+
 		//GradientDrawable bg = (GradientDrawable)getResources().getDrawable(R.drawable.actionbar_gradient);
         //getSupportActionBar().setBackgroundDrawable(bg);
-        
+
 		ActionBar bar = getActionBar();
 		GradientDrawable bg = (GradientDrawable)getResources().getDrawable(R.drawable.actionbar_gradient);
 		bar.setBackgroundDrawable(bg);
-		
+
         db = new Db_Helper(this);
 	}
 
@@ -98,7 +99,7 @@ public class Menu_List_Customer extends ListActivity implements OnQueryTextListe
         setResult(1,intentMessage);
         finish();
 	}
-	
+
 	@Override
 	public void onStart(){
 		super.onStart();
@@ -111,7 +112,7 @@ public class Menu_List_Customer extends ListActivity implements OnQueryTextListe
 			showList(cFilter);
 		}
 	}
-	
+
 	@SuppressWarnings("deprecation")
 	private void showList(final String Filter){
 		new AsyncTask<String, Integer, String[]>() {
@@ -120,7 +121,7 @@ public class Menu_List_Customer extends ListActivity implements OnQueryTextListe
 			{
 
 			}
-	    	
+
 	        @Override
 	        protected String[] doInBackground(String... params) {
 	        	String[] val = new String[2];
@@ -139,30 +140,40 @@ public class Menu_List_Customer extends ListActivity implements OnQueryTextListe
 	        @Override
 	        protected void onPostExecute(String[] msg) {
 	        	if(msg[0]=="1"){
-	        		if (blok ==  "") {
+
+						if (blok == null) { blok = ""; }
 						if (cursor.getCount() > 0) {
-							Menu_List_Customer.this.setTitle(String.valueOf(cursor.getCount()) + " Pelanggan");
-							adapter = new SimpleCursorAdapter(Menu_List_Customer.this, R.layout.layout_item_customer, cursor, new String[]{"_id", "NAMA"}, new int[]{R.id.txtIdlgnList, R.id.txtNamaList});
+							Menu_List_Customer.this.setTitle(String.valueOf(cursor.getCount()) + " Pelanggan" + blok);
+							adapter = new SimpleCursorAdapter(Menu_List_Customer.this, R.layout.layout_item_customer, cursor, new String[]{"_id", "NAMA", "IS_READ", "IS_TRANSFER"}, new int[]{R.id.txtIdlgnList, R.id.txtNamaList, R.id.txtIsread, R.id.txtIsTransfer});
 							setListAdapter(adapter);
 						} else {
 							Menu_List_Customer.this.setTitle("Tidak ada pelanggan");
 						}
-					} else {
-						if (cursor.getCount() > 0) {
-							Menu_List_Customer.this.setTitle(String.valueOf(cursor.getCount()) + " Pelanggan dari Blok " + blok);
-							adapter = new SimpleCursorAdapter(Menu_List_Customer.this, R.layout.layout_item_customer, cursor, new String[]{"_id", "NAMA"}, new int[]{R.id.txtIdlgnList, R.id.txtNamaList});
-							setListAdapter(adapter);
-						} else {
-							Menu_List_Customer.this.setTitle("Tidak ada pelanggan");
-						}
-					}
+
+
+//					getListAdapter().getItem(i).f
+//
+//					for (int i = 0; i < getListAdapter().getCount(); i++) {
+//						String er = ((TextView) getListAdapter().getView(i).findViewById(R.id.txtIsread)).getText().toString();
+//						String et = ((TextView) getListView().getChildAt(i).findViewById(R.id.txtIsTransfer)).getText().toString();
+//						if (er == "1"){
+//
+//							TextView tv = (TextView) getListView().getChildAt(i).findViewById(R.id.txtIdlgn);
+//							tv.setTextColor(Color.YELLOW);
+//						}
+//						if (et == "1"){
+//							TextView tv = (TextView) getListView().getChildAt(i).findViewById(R.id.txtIdlgn);
+//							tv.setTextColor(Color.GREEN);
+//						}
+//					}
+
 	        	}else{
 	        		DialogHelper.ShowDialog("ERROR", msg[1], Menu_List_Customer.this);
 	        	}
 	        	db.close();
 	        }
 	    }.execute(null, null, null);
-	    
+
 //		try{
 //			db.open();
 //        	Cursor cursor = db.getCustomerList(Filter);
@@ -196,6 +207,6 @@ public class Menu_List_Customer extends ListActivity implements OnQueryTextListe
 		}
 		return false;
 	}
-	
-	
+
+
 }

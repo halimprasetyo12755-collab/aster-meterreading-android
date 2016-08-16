@@ -2,14 +2,23 @@ package com.tiza.pdam.meterreading;
 
 import com.actionbarsherlock.view.MenuItem;
 import com.jeremyfeinstein.slidingmenu.lib.app.SlidingFragmentActivity;
+import com.tiza.pdam.meterreading.common.AccountHelper;
 import com.tiza.pdam.meterreading.common.CameraHelper;
 import com.tiza.pdam.meterreading.common.Data_Bacaan;
+import com.tiza.pdam.meterreading.common.DialogHelper;
 import com.tiza.pdam.meterreading.common.Layout_Helper;
 import com.tiza.pdam.meterreading.common.SettingHelper;
+import com.tiza.pdam.meterreading.database.Db_Helper;
+import com.tiza.pdam.meterreading.network.NetworkHelper;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Environment;
 import android.support.v4.app.Fragment;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 
 public class MainActivity extends SlidingFragmentActivity {
 
@@ -18,20 +27,43 @@ public class MainActivity extends SlidingFragmentActivity {
 	private CameraHelper cam;
 	private SettingHelper settingHelper;
 	private Data_Bacaan bc;
-	
+	private Db_Helper db;
+	private TextView txtBlmBaca,txtSdhBaca,txtSdhTrans,txtTotal;
+
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
 		setTheme(R.style.Theme_Sherlock_Light_DarkActionBar);
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.frame_main);
-		
+
+
 		layout_Helper = new Layout_Helper(this);
 		cam = new CameraHelper(this);
 		settingHelper = new SettingHelper(this);
 		bc = new Data_Bacaan(this);
 		layout_Helper.configureSlideMenu();
+
+
 	}
-	
+
+//	public View findViewById(LayoutInflater inflater, ViewGroup container,
+//							 Bundle savedInstanceState) {
+//		View view = inflater.inflate(R.layout.layout_main, container, false);
+//		db = new Db_Helper(this);
+//
+//		configureControl(view);
+//		return view;
+//	}
+//
+//	private void configureControl(View view){
+//		txtBlmBaca = (TextView) view.findViewById(R.id.htxtBlmBaca);
+//		txtSdhBaca = (TextView) view.findViewById(R.id.htxtSdhBaca);
+//		txtSdhTrans = (TextView) view.findViewById(R.id.htxtSdhTrans);
+//		txtTotal = (TextView) view.findViewById(R.id.htxtTotal);
+//
+//
+//	}
+
 	@Override
 	public boolean onOptionsItemSelected(MenuItem item) {
 		switch (item.getItemId()) {
@@ -53,6 +85,7 @@ public class MainActivity extends SlidingFragmentActivity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data)
     {
 		super.onActivityResult(requestCode, resultCode, data);
+
 //		switch(requestCode){
 //
 //		case 2:
@@ -99,4 +132,26 @@ public class MainActivity extends SlidingFragmentActivity {
 //			break;
 //		}
     }
+
+//	private void setStatistik(int St){
+//		int Blm =0,Baca = 0,Trans = 0,Tot = 0;
+//		try{
+//			db.open();
+//
+//
+//
+//				Blm = db.getJmlCust("WHERE IS_READ=0 AND ST=" + String.valueOf(St));
+//				Baca = db.getJmlCust("WHERE IS_READ=1 AND IS_TRANSFER=0 AND ST=" + String.valueOf(St));
+//				Trans = db.getJmlCust("WHERE IS_READ=1 AND IS_TRANSFER=1 AND ST=" + String.valueOf(St));
+//				Tot = db.getJmlCust("WHERE ST=" + String.valueOf(St));
+//
+//
+//			txtBlmBaca.setText(String.valueOf(Blm));
+//			txtSdhBaca.setText(String.valueOf(Baca));
+//			txtSdhTrans.setText(String.valueOf(Trans));
+//			txtTotal.setText(String.valueOf(Tot));
+//		}finally{
+//			db.close();
+//		}
+//	}
 }

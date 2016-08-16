@@ -76,7 +76,7 @@ public class Menu_Progress extends Fragment {
 		txtTotal = (TextView)view.findViewById(R.id.txtTotal);
 		
 		spinRbm = (Spinner)view.findViewById(R.id.spinRbm);
-		spinRbm.setEnabled(false);
+		//spinRbm.setEnabled(false);
 		spinRbm.setOnItemSelectedListener(new OnItemSelectedListener(){
 
 			@Override
@@ -130,29 +130,28 @@ public class Menu_Progress extends Fragment {
 		super.onStart();
 		
 	}
-	
+
+
+
 	private void showListPelanggan(int isread, int istrans){
 		try
 		{
 			String St = String.valueOf(spinKrit.getSelectedItemPosition()+1);
+			String StB = String.valueOf(spinRbm.getSelectedItemPosition());
+			String Block = " dari Semua Blok";
 			String Filter = "";
 
 
-
-			switch(Integer.parseInt(St)){
-				case 1:
-					String Rbm = spinRbm.getSelectedItem().toString().split("-")[0].trim();
-					Filter = "WHERE IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND ST="+St;
-					break;
-				case 2:
-					String Blok = spinRbm.getSelectedItem().toString().split("-")[0].trim();
-					Filter = "WHERE IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND BLOK='"+Blok+"' AND ST="+St;
-					break;
-				case 3:
-					Filter = "WHERE IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND ST="+St;
-					break;
+			if (Integer.parseInt(StB) == 0){
+				Filter = "WHERE IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND ST="+St;
+			} else {
+				String cBlock = spinRbm.getSelectedItem().toString();
+				Block = " dari Blok " + cBlock;
+				Filter = "WHERE SUBSTR(IDLGN,1,4)='"+cBlock+"' AND IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND ST="+St;
 			}
-			Intent intent = new Intent(getActivity(), Menu_list_blok.class);
+
+			Intent intent = new Intent(getActivity(), Menu_List_Customer.class);
+			intent.putExtra("BLOK", Block);
 			intent.putExtra("FILTER", Filter);
 			startActivityForResult(intent, 6);
 
@@ -164,41 +163,15 @@ public class Menu_Progress extends Fragment {
 		}
 	}
 
-//	private void showListPelanggan(int isread, int istrans,String blok){
-//		String St = String.valueOf(spinKrit.getSelectedItemPosition()+1);
-//		String Filter = "";
-//
-//		switch(Integer.parseInt(St)){
-//			case 1:
-//				String Rbm = spinRbm.getSelectedItem().toString().split("-")[0].trim();
-//				Filter = "WHERE SUBSTRING(IDLGN,0,4) = "+ blok + " IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND RBM='"+Rbm+"' AND ST="+St;
-//				break;
-//			case 2:
-//				String Blok = spinRbm.getSelectedItem().toString().split("-")[0].trim();
-//				Filter = "WHERE IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND BLOK='"+Blok+"' AND ST="+St;
-//				break;
-//			case 3:
-//				Filter = "WHERE IS_READ="+String.valueOf(isread)+" AND IS_TRANSFER="+String.valueOf(istrans)+" AND ST="+St;
-//				break;
-//		}
-//		Intent intent = new Intent(getActivity(), Menu_List_Customer.class);
-//		intent.putExtra("FILTER", Filter);
-//		startActivityForResult(intent, 6);
-//	}
 
 
 	private void setSpinnerRbm(int Pil){		
 		try{
 			List<String> lables = null;
 			db.open();
-			switch(Pil){
-			case 1:
-				lables = db.getListRbm();
-				break;
-			case 2:
-				lables = db.getListBlokCU();
-				break;
-			}
+
+				lables = db.getDownZona();
+
 			if(lables.size() > 0){
 				ArrayAdapter<String> adpNotes = new ArrayAdapter<String>(getActivity(),
 		                android.R.layout.simple_spinner_item, lables);
@@ -217,32 +190,21 @@ public class Menu_Progress extends Fragment {
 		try{
 			db.open();
 			
-			if(St < 3){
-				if(spinRbm.getCount() > 0){
-					switch(St){
-					case 1:
-						String Rbm = spinRbm.getSelectedItem().toString().split("-")[0].trim();
-						Blm = db.getJmlCust("WHERE IS_READ=0 AND RBM='"+Rbm+"' AND ST="+St);
-						Baca = db.getJmlCust("WHERE IS_READ=1 AND IS_TRANSFER=0 AND RBM='"+Rbm+"' AND ST="+String.valueOf(St));
-						Trans = db.getJmlCust("WHERE IS_READ=1 AND IS_TRANSFER=1 AND RBM='"+Rbm+"' AND ST="+String.valueOf(St));
-						Tot = db.getJmlCust("WHERE RBM='"+Rbm+"' AND ST="+String.valueOf(St));
-						break;
-					case 2:
-						String Blok = spinRbm.getSelectedItem().toString().split("-")[0].trim();
-						Blm = db.getJmlCust("WHERE IS_READ=0 AND BLOK='"+Blok+"' AND ST="+St);
-						Baca = db.getJmlCust("WHERE IS_READ=1 AND IS_TRANSFER=0 AND BLOK='"+Blok+"' AND ST="+String.valueOf(St));
-						Trans = db.getJmlCust("WHERE IS_READ=1 AND IS_TRANSFER=1 AND BLOK='"+Blok+"' AND ST="+String.valueOf(St));
-						Tot = db.getJmlCust("WHERE BLOK='"+Blok+"' AND ST="+String.valueOf(St));
-						break;
-					}
-				}
-			}else{
-				Blm = db.getJmlCust("WHERE IS_READ=0 AND ST="+String.valueOf(St));
-				Baca = db.getJmlCust("WHERE IS_READ=1 AND IS_TRANSFER=0 AND ST="+String.valueOf(St));
-				Trans = db.getJmlCust("WHERE IS_READ=1 AND IS_TRANSFER=1 AND ST="+String.valueOf(St));
-				Tot = db.getJmlCust("WHERE ST="+String.valueOf(St));
-			}
-			
+
+						if(spinRbm.getSelectedItemPosition() > 0){
+							String Blok = spinRbm.getSelectedItem().toString();
+
+							Blm = db.getJmlCust("WHERE SUBSTR(IDLGN,1,4)='"+Blok+"' AND IS_READ=0 AND ST=" + String.valueOf(St));
+							Baca = db.getJmlCust("WHERE SUBSTR(IDLGN,1,4)='"+Blok+"' AND IS_READ=1 AND IS_TRANSFER=0 AND ST=" + String.valueOf(St));
+							Trans = db.getJmlCust("WHERE SUBSTR(IDLGN,1,4)='"+Blok+"' AND IS_READ=1 AND IS_TRANSFER=1 AND ST=" + String.valueOf(St));
+							Tot = db.getJmlCust("WHERE SUBSTR(IDLGN,1,4)='"+Blok+"' AND ST=" + String.valueOf(St));
+						} else {
+							Blm = db.getJmlCust("WHERE IS_READ=0 AND ST=" + String.valueOf(St));
+							Baca = db.getJmlCust("WHERE IS_READ=1 AND IS_TRANSFER=0 AND ST=" + String.valueOf(St));
+							Trans = db.getJmlCust("WHERE IS_READ=1 AND IS_TRANSFER=1 AND ST=" + String.valueOf(St));
+							Tot = db.getJmlCust("WHERE ST=" + String.valueOf(St));
+						}
+
 			txtBlmBaca.setText(String.valueOf(Blm));
 			txtSdhBaca.setText(String.valueOf(Baca));
 			txtSdhTrans.setText(String.valueOf(Trans));

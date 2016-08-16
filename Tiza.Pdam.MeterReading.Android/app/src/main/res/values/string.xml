@@ -125,4 +125,6 @@
     <string name="txtTambah">Tambah Pelanggan</string>
     <string name="txtKeterangan">Keterangan</string>
     <string name="txtSearch">Search</string>
+    <string name="txtIsTransfer">0</string>
+    <string name="txtIsRead">0</string>
 </resources>

@@ -166,7 +166,7 @@ public class Db_Helper {
 	}
 	
 	public Cursor getCustomerList(String Filter){
-		return db.rawQuery("SELECT IDLGN AS _id,IDLGN,NAMA FROM CUSTOMER " + Filter, null);
+		return db.rawQuery("SELECT IDLGN AS _id, IDLGN, NAMA, IS_READ, IS_TRANSFER FROM CUSTOMER " + Filter, null);
 	}
 	
 	public void updateStTransfer(String IDLGN){
@@ -292,6 +292,27 @@ public class Db_Helper {
 
 		// Select All Query
 		Cursor cursor = db.rawQuery("SELECT KDZONA FROM ZONA", null);
+
+		// looping through all rows and adding to list
+		if (cursor.moveToFirst()) {
+			do {
+				labels.add(cursor.getString(0));
+			} while (cursor.moveToNext());
+		}
+
+		// closing connection
+		cursor.close();
+		db.close();
+
+		// returning lables
+		return labels;
+	}
+
+	public List<String> getDownZona(){
+		List<String> labels = new ArrayList<String>();
+		labels.add(Semua Blok);
+		// Select All Query
+		Cursor cursor = db.rawQuery("SELECT DISTINCT(PM) ZONA FROM CUSTOMER", null);
 
 		// looping through all rows and adding to list
 		if (cursor.moveToFirst()) {
