@@ -310,9 +310,9 @@ public class Db_Helper {
 
 	public List<String> getDownZona(){
 		List<String> labels = new ArrayList<String>();
-		labels.add(Semua Blok);
+
 		// Select All Query
-		Cursor cursor = db.rawQuery("SELECT DISTINCT(PM) ZONA FROM CUSTOMER", null);
+		Cursor cursor = db.rawQuery("SELECT DISTINCT(PM) FROM CUSTOMER", null);
 
 		// looping through all rows and adding to list
 		if (cursor.moveToFirst()) {
