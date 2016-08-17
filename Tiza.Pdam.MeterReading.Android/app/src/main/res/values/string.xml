@@ -27,7 +27,7 @@
     <string name="txtGolTarif">Gol.Tarif</string>
     <string name="txtNoMeter">No.Meter</string>
     <string name="txtBlokRbm">Blok/RBM</string>
-    <string name="txtBlokRbm1">Blok RBM</string>
+    <string name="txtBlokRbm1">Blok Baca Meter</string>
     <string name="txtEmpty2">: -/-</string>
     <string name="txtInfoBaca">INFORMASI HASIL BACAAN</string>
     <string name="txtTglBeban">Tgl Beban</string>
