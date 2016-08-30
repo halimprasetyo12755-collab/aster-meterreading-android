@@ -188,7 +188,7 @@ public class Menu_Summary extends Fragment {
 			db.close();
 		}
 	}
-	
+
 	private void ProsesTarif(boolean prosesSimpan){
 		try{
 			db.open();
@@ -209,7 +209,12 @@ public class Menu_Summary extends Fragment {
 					trf.moveToFirst();
 					int Retri = trf.getInt(4);
 					if(isRetri <= 0) Retri = 0;
-					Rek = RekeningHelper.getRpRekening(bc.getIdlgn(), (int)Pakai, Idgol,trf.getInt(0), trf.getInt(1), trf.getInt(2), trf.getInt(3),trf.getInt(4), Retri, Tgk);
+					// for boyolali only
+					Cursor cPemeliharaan = db.getPemeliharaan(bc.getIdlgn());
+					cPemeliharaan.moveToFirst();
+					int nPemeliharaan = cPemeliharaan.getInt(cPemeliharaan.getColumnIndex("PEMELIHARAAN"));
+					// end boyolali only
+					Rek = RekeningHelper.getRpRekening(bc.getIdlgn(), (int)Pakai, Idgol,trf.getInt(0), trf.getInt(1), trf.getInt(2), trf.getInt(3),trf.getInt(4), Retri, Tgk,nPemeliharaan);
 			        if(prosesSimpan){
 			        	if(setting.getisPrintOtomatis()){
 			        		String RekString = RekeningHelper.getStringRekening(Rek, getActivity());
@@ -218,7 +223,7 @@ public class Menu_Summary extends Fragment {
 			        	}
 					}else{
 						NumberFormat nf = NumberFormat.getInstance();
-						txtStand.setText(": " + Integer.parseInt(bc.getStand()) + "-" + plg.getInt(plg.getColumnIndex("STAND1")) + "(" + String.valueOf(Pakai) + " m3)");
+						txtStand.setText(": " + Integer.parseInt(bc.getStand()) + " - " + plg.getInt(plg.getColumnIndex("STAND1")) + " (" + String.valueOf((int)Pakai) + " m3)");
 						setUnderlineText("Rp. " + nf.format(Rek.getTotal()), txtTagihan);
 						txtTagihan.setOnClickListener(new OnClickListener(){
 

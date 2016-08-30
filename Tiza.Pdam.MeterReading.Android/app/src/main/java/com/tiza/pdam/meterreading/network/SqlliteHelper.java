@@ -133,10 +133,16 @@ public class SqlliteHelper {
 	        	int jml = 0;
 	        	try {
 	        		db.open();
+// for boyolali only
 		        	SQLiteStatement Ins = db.db.compileStatement("INSERT OR IGNORE INTO CUSTOMER (IDLGN,NAMA,ALAMAT,IDGOL," +
 							"NO_METER,BLOK,RBM,BLTH,TGL_BEBAN,LATLON,STAND1,STAND2,STAND3,ST," +
-							"IS_TRANSFER,PM,RETRI,LIMBAH,TGK,KD_CU,AKTIF,IS_READ) " +
+							"IS_TRANSFER,PM,PEMELIHARAAN,LIMBAH,TGK,KD_CU,AKTIF,IS_READ) " +
 							"VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);");
+// end for boyolali
+//		        	SQLiteStatement Ins = db.db.compileStatement("INSERT OR IGNORE INTO CUSTOMER (IDLGN,NAMA,ALAMAT,IDGOL," +
+//							"NO_METER,BLOK,RBM,BLTH,TGL_BEBAN,LATLON,STAND1,STAND2,STAND3,ST," +
+//							"IS_TRANSFER,PM,RETRI,LIMBAH,TGK,KD_CU,AKTIF,IS_READ) " +
+//							"VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);");
 		        	db.db.beginTransaction();
 	        		
 					JSONArray json_array = new JSONArray(JSONData);

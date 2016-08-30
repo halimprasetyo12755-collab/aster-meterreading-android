@@ -148,7 +148,13 @@ public class Db_Helper {
         cursor.close();
         return labels;
 	}
-	
+
+	// for boyolali only
+	public Cursor getPemeliharaan(String idlgn)
+	{
+		return db.rawQuery("SELECT IDLGN,PEMELIHARAAN FROM CUSTOMER WHERE IDLGN='"+idlgn+"'", null);
+	}
+
 	public Cursor getKomponenTarif(String Idgol){
 		return db.rawQuery("SELECT TRP1,TRP2,TRP3,TRP4,BTETAP,BLAIN FROM TARIF WHERE KODE='"+Idgol+"'", null);
 	}
@@ -228,7 +234,10 @@ public class Db_Helper {
 		cv.put("STAND2", STAND2);
 		cv.put("STAND3", STAND3);
 		cv.put("PM", PM);
-		cv.put("RETRI", RETRI);
+        // for boyolali only
+		cv.put("PEMELIHARAAN", RETRI);
+//		cv.put("RETRI", RETRI);
+		// end for boyolali only
 		cv.put("LIMBAH", LIMBAH);
 		cv.put("TGK", TGK);
 		cv.put("KD_CU", KD_CU);

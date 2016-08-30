@@ -441,7 +441,7 @@ public class Menu_Bacameter extends Fragment {
 				{
 					txtKiniLalu.setText(": Kini : "+plg.getString(plg.getColumnIndexOrThrow("STAND_BACA"))+", Lalu : " + plg.getString(plg.getColumnIndexOrThrow("STAND1")));
 					m3 = (int) plg.getDouble(plg.getColumnIndexOrThrow("STAND_BACA")) - (int) plg.getDouble(plg.getColumnIndexOrThrow("STAND1"));
-					txtPakai.setText(": "+String.valueOf(m3)+" m3");
+					txtPakai.setText(": "+String.valueOf((int)m3)+" m3");
 				}
 				else
 				{
@@ -526,10 +526,13 @@ public class Menu_Bacameter extends Fragment {
 	
 	private void HitungTarif(double Pakai,int isRetri, String Idgol, Db_Helper db, int Tgk){
 		Cursor trf = db.getKomponenTarif(Idgol);
+		Cursor cPemeliharaan = db.getPemeliharaan(edIdlgn.getText().toString());
+		cPemeliharaan.moveToFirst();
+		int nPemeliharaan = cPemeliharaan.getInt(cPemeliharaan.getColumnIndex("PEMELIHARAAN"));
 		if(trf.moveToFirst()){
 			int Retri = trf.getInt(4);
 			if(isRetri <= 0) Retri = 0;
-			Rek = RekeningHelper.getRpRekening(edIdlgn.getText().toString(), (int)Pakai, Idgol, trf.getInt(0), trf.getInt(1), trf.getInt(2), trf.getInt(3),trf.getInt(4), Retri, Tgk);
+			Rek = RekeningHelper.getRpRekening(edIdlgn.getText().toString(), (int)Pakai, Idgol, trf.getInt(0), trf.getInt(1), trf.getInt(2), trf.getInt(3),trf.getInt(4), Retri, Tgk,nPemeliharaan);
 			NumberFormat nf = NumberFormat.getInstance();
 			setUnderlineText("Rp. " + nf.format(Rek.getTotal()),txtTagihan);
 		}

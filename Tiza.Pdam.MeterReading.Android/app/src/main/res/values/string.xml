@@ -118,7 +118,8 @@
     <string name="txtLvl3">Level 3</string>
     <string name="txtLvl4">Level 4</string>
     <string name="txtAdm">Biaya Tetap</string>
-    <string name="txtRetri">Retribusi</string>
+<!--    <string name="txtRetri">Retribusi</string> -->
+    <string name="txtRetri">Pemeliharaan</string>
     <string name="txtMateria">Materai</string>
     <string name="txtLimbah">Limbah</string>
     <string name="txtCekServer">Cek No. Meter dari server</string>

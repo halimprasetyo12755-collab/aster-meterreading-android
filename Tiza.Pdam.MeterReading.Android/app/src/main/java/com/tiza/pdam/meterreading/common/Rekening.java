@@ -14,6 +14,7 @@ public class Rekening {
 	private int Limbah;
 	private int Total;
 	private int Tgk;
+	private int Pemeliharaan;
 	
 	public int getTrp1() {
 		return Trp1;
@@ -51,6 +52,11 @@ public class Rekening {
 	public void setAdm(int adm) {
 		Adm = adm;
 	}
+// for boyolali only
+	public int getPemeliharaan() {
+		return Pemeliharaan;
+	}
+// end for boyolali only
 	public int getRetri() {
 		return Retri;
 	}
