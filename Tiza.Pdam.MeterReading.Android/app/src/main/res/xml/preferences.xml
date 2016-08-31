@@ -212,7 +212,7 @@
 					android:key="pref_key_port_ip_local_ftp"
 					android:title="Port IP Local FTP"
 					android:summary="Port IP Local FTP untuk mengirim foto via jaringan local"
-					android:defaultValue="9021"/>
+					android:defaultValue="9022"/>
 
 
 
