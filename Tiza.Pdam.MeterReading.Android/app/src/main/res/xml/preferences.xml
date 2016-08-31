@@ -127,7 +127,7 @@
 					android:title="IP Internet"
 					android:enabled="true"
 					android:summary="IP Internet untuk mengirim data via Internet"
-					android:defaultValue="tiza-solution.ddns.net"/>
+					android:defaultValue="36.82.105.84"/>
 
 
 				<EditTextPreference
@@ -188,7 +188,7 @@
 					android:title="IP Internet FTP"
 					android:enabled="true"
 					android:summary="IP Internet FTP untuk mengirim foto via Internet"
-					android:defaultValue="tiza-solution.ddns.net"/>
+					android:defaultValue="36.82.105.84"/>
 
 				<EditTextPreference
 					android:dialogTitle="Masukan Port Internet FTP"
@@ -227,7 +227,7 @@
 					android:positiveButtonText="Ok"
 					android:key="pref_key_username_ftp"
 					android:title="Username FTP"
-					android:summary="Username untuk masuk ke FTP" android:defaultValue="developer"/>
+					android:summary="Username untuk masuk ke FTP" android:defaultValue="bacameter"/>
 
 				<EditTextPreference
 					android:dialogTitle="Masukan Password FTP"
