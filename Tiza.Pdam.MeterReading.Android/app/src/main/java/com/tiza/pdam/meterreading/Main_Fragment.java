@@ -1,6 +1,7 @@
 package com.tiza.pdam.meterreading;
 
 import com.tiza.pdam.meterreading.common.AccountHelper;
+import com.tiza.pdam.meterreading.common.DeviceInfo;
 import com.tiza.pdam.meterreading.common.DialogHelper;
 import com.tiza.pdam.meterreading.database.Db_Helper;
 import android.database.Cursor;
@@ -13,17 +14,20 @@ import android.widget.TextView;
 
 public class Main_Fragment extends Fragment {
 
-	private TextView txtKdPm,txtNmPm;
+	private TextView txtKdPm,txtNmPm,txtDevice;
 	private AccountHelper accHelper;
 	private Db_Helper db;
+
 	@Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, 
         Bundle savedInstanceState) {
 		View view = inflater.inflate(R.layout.layout_main, container, false);
 		txtKdPm = (TextView)view.findViewById(R.id.txtKdPm);
 		txtNmPm = (TextView)view.findViewById(R.id.txtNmPm);
+		txtDevice = (TextView)view.findViewById(R.id.txtDevice);
 		accHelper = new AccountHelper(getActivity());
 		db = new Db_Helper(getActivity());
+
 		return view;
 	}
 	
@@ -43,6 +47,23 @@ public class Main_Fragment extends Fragment {
 		}finally{
 			db.close();
 		}
-		
+		DeviceInfo di = new DeviceInfo(getActivity());
+
+		try{
+			txtDevice.setText(di.getDeviceName());
+		}
+		catch (Exception ex){
+			// do nothing
+			txtDevice.setText("????");
+		}
+
+		//PackageInfo pInfo = null;
+		//try {
+		//	pInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
+		//} catch (NameNotFoundException e) {
+		//	e.printStackTrace();
+		//}
+		//String version = pInfo.versionName;
+
 	}
 }
