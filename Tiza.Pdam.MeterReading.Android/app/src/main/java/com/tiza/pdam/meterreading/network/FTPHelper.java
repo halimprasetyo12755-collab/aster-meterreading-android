@@ -103,7 +103,7 @@ public class FTPHelper {
 
 		String cFolderIdlgn = "";
 		if(isRumah){
-			cFolderIdlgn = cFolderFTP + "/" + BlTh + "/" + "/rumah/" + "0"+Idlgn.substring(0,1);
+			cFolderIdlgn = cFolderFTP + "/" + BlTh + "/" + "rumah/" + "0"+Idlgn.substring(0,1);
 		}else{
 			cFolderIdlgn = cFolderFTP + "/" + BlTh + "/"  + "0"+Idlgn.substring(0,1);
 		}
@@ -179,7 +179,7 @@ public class FTPHelper {
 		String NmFile = cFile.getName();		
 		
 		String cFolderIdlgn = "";
-		cFolderIdlgn = cFolderFTP + "/" + DialogHelper.getmmyyyNow() + "/" + "/laporan/";
+		cFolderIdlgn = cFolderFTP + "/" + DialogHelper.getmmyyyNow() + "/" + "laporan/";
 
 		FTPClient mFTPClient = new FTPClient();  
 		try {
@@ -191,22 +191,48 @@ public class FTPHelper {
 			
 			if (FTPReply.isPositiveCompletion(mFTPClient.getReplyCode())) {  
 	           mFTPClient.setFileType(FTP.BINARY_FILE_TYPE);  
-	           mFTPClient.enterLocalPassiveMode();  
-	           if(!mFTPClient.changeWorkingDirectory(cFolderIdlgn)){
-	        	   val[0] = "0";
-		     	   val[1] = "Folder " + cFolderIdlgn + " Tidak bisa di akses.";
-	           }
-	           
-	           FileInputStream srcFileStream = new FileInputStream(Path);
-	           
-	           if(!mFTPClient.storeFile(NmFile, srcFileStream)){  
-	        	   val[0] = "0";
-	        	   val[1] = "Gagal Store File "+NmFile+" ke FTP";
-	           }else{
-	        	   val[0] = "1";
-	        	   val[1] = "Foto berhasil di kirim";
-	           }
-	           srcFileStream.close();  
+	           mFTPClient.enterLocalPassiveMode();
+
+				if(!mFTPClient.changeWorkingDirectory(cFolderIdlgn)) {
+
+					boolean created = makeDirectories(mFTPClient, "/" + cFolderIdlgn);
+
+
+					if (created) {
+
+
+						FileInputStream srcFileStream = new FileInputStream(Path);
+
+						if (!mFTPClient.storeFile(NmFile, srcFileStream)) {
+							val[0] = "0";
+							val[1] = "Gagal Store File " + NmFile + " ke FTP";
+						} else {
+							val[0] = "1";
+							val[1] = "Foto berhasil di kirim";
+						}
+						srcFileStream.close();
+
+
+
+					} else {
+						val[0] = "0";
+						val[1] = "Gagal Buat Folder " + cFolderIdlgn;
+					}
+
+				} else {
+
+					FileInputStream srcFileStream = new FileInputStream(Path);
+
+					if (!mFTPClient.storeFile(NmFile, srcFileStream)) {
+						val[0] = "0";
+						val[1] = "Gagal Store File " + NmFile + " ke FTP";
+					} else {
+						val[0] = "1";
+						val[1] = "Foto berhasil di kirim";
+					}
+					srcFileStream.close();
+				}
+
 		    }  
 			mFTPClient.logout();  
 		    mFTPClient.disconnect();  

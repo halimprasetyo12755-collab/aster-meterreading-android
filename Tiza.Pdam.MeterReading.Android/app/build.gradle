@@ -8,8 +8,8 @@ android {
         applicationId "com.tiza.pdam.meterreading"
         minSdkVersion 11
         targetSdkVersion 17
-        versionCode 12
-        versionName "1.2.0"
+        //versionCode 12
+        //versionName "1.2.0"
     }
     buildTypes {
         release {

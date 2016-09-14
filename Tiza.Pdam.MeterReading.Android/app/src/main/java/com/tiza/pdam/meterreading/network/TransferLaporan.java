@@ -35,9 +35,9 @@ public class TransferLaporan {
 	private Context context;
 	private SettingHelper settingHelper;
 	private String IpAddr,Port;
-	private String IpFtp,PortFtp,UserFtp,PwdFtp;
+	private String IpFtp,PortFtp,UserFtp,PwdFtp, WebFolder;
 	private ProgressDialog pd;
-	private String WebFolder = "meter_read";
+	//private String WebFolder = "meter_read";
 	private Fragment fragment;
 	
 	private String KritLaporan;
@@ -117,11 +117,13 @@ public class TransferLaporan {
 			Port = settingHelper.getPortPublic();
 			IpFtp = settingHelper.getIpPublicFTP();
 			PortFtp = settingHelper.getPortPublicFTP();
+			WebFolder = settingHelper.getWebFolder();
 		}else{
 			IpAddr = settingHelper.getIpLocal();
 			Port = settingHelper.getPortLocal();
 			IpFtp = settingHelper.getIpLocalFTP();
 			PortFtp = settingHelper.getPortLocalFTP();
+			WebFolder = settingHelper.getWebFolder();
 		}
 	}
 	

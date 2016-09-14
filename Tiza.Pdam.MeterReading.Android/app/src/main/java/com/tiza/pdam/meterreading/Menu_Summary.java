@@ -203,6 +203,7 @@ public class Menu_Summary extends Fragment {
 				Idgol = plg.getString(plg.getColumnIndex("IDGOL"));
 				isRetri = plg.getInt(plg.getColumnIndex("RETRI"));
 				Tgk = plg.getInt(plg.getColumnIndex("TGK"));
+				int ST = plg.getInt(plg.getColumnIndex("ST"));
 				
 				Cursor trf = db.getKomponenTarif(Idgol);
 				if(trf.getCount()>0){

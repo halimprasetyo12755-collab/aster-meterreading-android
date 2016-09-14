@@ -6,5 +6,6 @@
     <string name="txtno_pelanggan">No. Pelanggan</string>
     <string name="txtkriteria_laporan">Kriteria Laporan</string>
     <string name="txtcatatan_laporan">Catatan Laporan</string>
+    <string name="logo">Logo</string>
     <!--<string name="txtNol">0</string>-->
 </resources>

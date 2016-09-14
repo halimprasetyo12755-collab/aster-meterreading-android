@@ -12,9 +12,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+
 public class Main_Fragment extends Fragment {
 
-	private TextView txtKdPm,txtNmPm,txtDevice;
+	private TextView txtKdPm,txtNmPm,txtDevice, txtVersion;
 	private AccountHelper accHelper;
 	private Db_Helper db;
 
@@ -25,6 +26,7 @@ public class Main_Fragment extends Fragment {
 		txtKdPm = (TextView)view.findViewById(R.id.txtKdPm);
 		txtNmPm = (TextView)view.findViewById(R.id.txtNmPm);
 		txtDevice = (TextView)view.findViewById(R.id.txtDevice);
+		txtVersion = (TextView)view.findViewById(R.id.txtVersion);
 		accHelper = new AccountHelper(getActivity());
 		db = new Db_Helper(getActivity());
 
@@ -57,13 +59,7 @@ public class Main_Fragment extends Fragment {
 			txtDevice.setText("????");
 		}
 
-		//PackageInfo pInfo = null;
-		//try {
-		//	pInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
-		//} catch (NameNotFoundException e) {
-		//	e.printStackTrace();
-		//}
-		//String version = pInfo.versionName;
+		txtVersion.setText(MainActivity.AppVersion);
 
 	}
 }

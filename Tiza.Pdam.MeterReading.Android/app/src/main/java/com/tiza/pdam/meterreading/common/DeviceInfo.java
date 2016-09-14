@@ -61,9 +61,22 @@ public class DeviceInfo {
         String manufacturer = Build.MANUFACTURER;
         String model = Build.MODEL;
         String serial = Build.SERIAL;
+        if (manufacturer == null) {
+             manufacturer = "";
+        }
+
+        if (model == null) {
+             model = "";
+        }
+
+        if (serial == null) {
+             serial = "";
+        }
+
         if (model.startsWith(manufacturer)) {
             return capitalize(model);
         }
+
         return capitalize(manufacturer) + " " + model + " SN: " + serial;
     }
 

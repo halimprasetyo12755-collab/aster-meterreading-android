@@ -10,6 +10,8 @@ import com.tiza.pdam.meterreading.common.Layout_Helper;
 import com.tiza.pdam.meterreading.common.SettingHelper;
 import com.tiza.pdam.meterreading.database.Db_Helper;
 import com.tiza.pdam.meterreading.network.NetworkHelper;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager.NameNotFoundException;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -29,6 +31,7 @@ public class MainActivity extends SlidingFragmentActivity {
 	private Data_Bacaan bc;
 	private Db_Helper db;
 	private TextView txtBlmBaca,txtSdhBaca,txtSdhTrans,txtTotal;
+	public static String AppVersion ;
 
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
@@ -42,6 +45,15 @@ public class MainActivity extends SlidingFragmentActivity {
 		settingHelper = new SettingHelper(this);
 		bc = new Data_Bacaan(this);
 		layout_Helper.configureSlideMenu();
+		PackageInfo pInfo = null;
+		try {
+			pInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
+		} catch (NameNotFoundException e) {
+			e.printStackTrace();
+		}
+		String version = pInfo.versionName;
+
+		AppVersion = version;
 
 
 	}

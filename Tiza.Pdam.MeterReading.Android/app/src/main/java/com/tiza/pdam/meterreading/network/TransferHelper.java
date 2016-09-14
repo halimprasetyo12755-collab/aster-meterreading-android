@@ -164,7 +164,8 @@ public class TransferHelper {
 				String Koord = c.getString(6);
 				String Koord_x;
 				String Koord_y;
-				if(settingHelper.getKoordinatePerlu())
+
+				if(Koord!="" || Koord!=null)
 				{
 					Koord_x = Koord.split(",")[0];
 					Koord_y = Koord.split(",")[1];
@@ -179,9 +180,34 @@ public class TransferHelper {
 				String KodeRead = DialogHelper.getKodeString(Integer.parseInt(St));
 				String cRbm = c.getString(8);
 				String Stand2 = c.getString(9);
-				String deviceName = di.getDeviceName();
-				String deviceImei = di.getDeviceImei();
-				String devicePhoneNo = di.getDevicePhoneNo();
+				String deviceName = "Unknown";
+
+				try{
+					deviceName = di.getDeviceName();
+				}
+				catch (Exception ex){
+					// do nothing
+				}
+
+
+				String deviceImei = "Unknown";
+				try{
+					deviceImei = di.getDeviceImei();
+				}
+				catch (Exception ex){
+					// do nothing
+				}
+
+
+				String devicePhoneNo = "Unknown";
+				try{
+					devicePhoneNo = di.getDevicePhoneNo();
+				}
+				catch (Exception ex){
+					// do nothing
+				}
+
+
 				if(Progress) setPesanDialog("Uploading Data... (" + Idlgn + ")");
 				String[] PesanJson = this.doUploadHasilBaca(Idlgn, BlTh, Stand, KdCtt, Pm, TgCtt, Koord_x, Koord_y, St, cRbm,deviceName,deviceImei,devicePhoneNo,Stand2);
 
