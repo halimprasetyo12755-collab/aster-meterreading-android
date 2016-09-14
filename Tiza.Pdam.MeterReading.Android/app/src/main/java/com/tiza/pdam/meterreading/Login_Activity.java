@@ -15,6 +15,8 @@ import android.app.ProgressDialog;
 import android.app.AlertDialog.Builder;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.graphics.drawable.GradientDrawable;
 import android.os.AsyncTask;
 import android.os.Bundle;
@@ -22,6 +24,7 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 import com.actionbarsherlock.app.SherlockActivity;
 import com.tiza.pdam.meterreading.common.AccountHelper;
@@ -33,18 +36,35 @@ import android.view.Window;
 public class Login_Activity extends SherlockActivity {
 	
 	private EditText editTextUname;
+	private TextView txtlVersion;
 	private EditText editTextPwd;
 	private Button buttonLogin;
 	private String Koneksi = "internet";
 	private ProgressDialog pd;
 	private AccountHelper accHelper;
-	
+
+	@Override
+	public void onStart() {
+		super.onStart();
+		PackageInfo pInfo = null;
+		try {
+			pInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
+		} catch (PackageManager.NameNotFoundException e) {
+			e.printStackTrace();
+		}
+		String version = pInfo.versionName;
+		txtlVersion.setText(version);
+
+	}
+
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
 		setTheme(R.style.Theme_Sherlock_Light_DarkActionBar);
 		super.onCreate(savedInstanceState);
 		this.requestWindowFeature(Window.FEATURE_NO_TITLE);
 		setContentView(R.layout.layout_login);
+
+
 		
 		accHelper = new AccountHelper(this);
 		//GradientDrawable bg = (GradientDrawable) getResources().getDrawable(R.drawable.actionbar_gradient);
@@ -53,6 +73,8 @@ public class Login_Activity extends SherlockActivity {
         editTextUname = (EditText) this.findViewById(R.id.editTextKode);
 		editTextPwd = (EditText) this.findViewById(R.id.editTextNama);
 		buttonLogin = (Button) this.findViewById(R.id.buttonLogin);
+		txtlVersion = (TextView) this.findViewById(R.id.txtlVersion);
+
 		
 		buttonLogin.setOnClickListener(new OnClickListener(){
 
