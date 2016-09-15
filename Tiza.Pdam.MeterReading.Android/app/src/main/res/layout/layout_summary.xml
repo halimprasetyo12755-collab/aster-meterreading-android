@@ -258,16 +258,8 @@
                 android:orientation="horizontal"
                 android:gravity="center"
                 android:layout_height="wrap_content" >
-                
-                 <Button
-		            android:id="@+id/btnSimpan"
-		            style="@style/btnStyleBeige"
-		            android:layout_width="wrap_content"
-		            android:layout_height="wrap_content"
-		            android:layout_weight="0.5"
-		            android:contentDescription="@string/txtBtnLanjut"
-		            android:text="@string/txtSimpan" />
-                 <Button
+
+                <Button
 		            android:id="@+id/btnBatal"
 		            style="@style/btnStyleBeige"
 		            android:layout_width="wrap_content"
@@ -275,6 +267,15 @@
 		            android:layout_weight="0.5"
 		            android:contentDescription="@string/txtBtnLanjut"
 		            android:text="@string/txtBatal" />
+
+                <Button
+                   android:id="@+id/btnSimpan"
+                   style="@style/btnStyleBeige"
+                   android:layout_width="wrap_content"
+                   android:layout_height="wrap_content"
+                   android:layout_weight="0.5"
+                   android:contentDescription="@string/txtBtnLanjut"
+                   android:text="@string/txtSimpan" />
             </LinearLayout>
 
        

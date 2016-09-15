@@ -73,13 +73,8 @@
 				android:visibility="invisible" />
 
 		</LinearLayout>
-	
-	   <CheckBox
-	       android:id="@+id/checkBoxDel"
-	       android:layout_width="wrap_content"
-	       android:layout_height="wrap_content"
-	       android:text="@string/txtCheckHapus" />
-    </LinearLayout>
+
+	</LinearLayout>
 
    	<LinearLayout
         android:layout_width="match_parent"
@@ -111,5 +106,17 @@
        android:text="@string/txtWarning1"
        android:textAppearance="?android:attr/textAppearanceSmall"
        android:textStyle="italic" />
+
+	<LinearLayout
+		android:orientation="horizontal"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent">
+
+		<CheckBox
+            android:id="@+id/checkBoxDel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/txtCheckHapus" />
+	</LinearLayout>
 
 </LinearLayout>

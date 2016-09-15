@@ -353,7 +353,7 @@ public class Login_Activity extends SherlockActivity {
 		                public void run() {	                	
 							try {
 								JSONObject c = new JSONObject(dataPackage);
-								final String Kode = c.getString("pm");
+								final String Kode = c.getString("kode");
 			        			final String Nama = c.getString("nama");
 			        			final String Admin = c.getString("tipe");
 								final String Rekanan = c.getString("rkn");

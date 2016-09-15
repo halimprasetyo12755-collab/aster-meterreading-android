@@ -36,13 +36,14 @@ public class Main_Fragment extends Fragment {
 	@Override
 	public void onStart(){
 		super.onStart();
-		txtKdPm.setText(accHelper.getKodePmByAccount());
+
 		try{
 			db.open();
 			Cursor pm = db.getSinglePm();
 			if(pm.getCount()>0){
 				pm.moveToFirst();
 				txtNmPm.setText(pm.getString(pm.getColumnIndex("NM_REKANAN")));
+				txtKdPm.setText(pm.getString(pm.getColumnIndex("NAMA")));
 			}
 		}catch(Exception ex){
 			DialogHelper.ShowDialog("ERROR", ex.toString(), getActivity());
