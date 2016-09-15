@@ -161,14 +161,14 @@ public class TransferHelper {
 				String Pm = c.getString(3);
 				String KdCtt = c.getString(4);
 				String TgCtt = c.getString(5);
-				String Koord = c.getString(6);
+				String Coord = c.getString(6);
 				String Koord_x;
 				String Koord_y;
 
-				if(Koord!="" || Koord!=null)
+				if(Coord!="" || Coord!=null)
 				{
-					Koord_x = Koord.split(",")[0];
-					Koord_y = Koord.split(",")[1];
+					Koord_x = Coord.split(",")[0];
+					Koord_y = Coord.split(",")[1];
 
 				}
 				else
