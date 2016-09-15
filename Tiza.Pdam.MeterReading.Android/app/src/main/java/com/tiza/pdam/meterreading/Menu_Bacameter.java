@@ -427,7 +427,17 @@ public class Menu_Bacameter extends Fragment {
 			if(plg.getCount()>0){
 				plg.moveToFirst();
 
-				txtNama.setText(": "+plg.getString(plg.getColumnIndexOrThrow("NAMA")) + "(" + plg.getString(plg.getColumnIndexOrThrow("AKTIF")) + ")");
+				String CStat = "Un";
+				switch (plg.getInt(plg.getColumnIndexOrThrow("AKTIF")))
+				{
+					case 1 : CStat = "Br"; break;
+					case 2 : CStat = "Ak"; break;
+					case 3 : CStat = "TS"; break;
+					case 4 : CStat = "TP"; break;
+					case 5 : CStat = "Bk"; break;
+				}
+
+				txtNama.setText(": "+plg.getString(plg.getColumnIndexOrThrow("NAMA")) + "(" + CStat + ")");
 				txtAlamat.setText(": "+plg.getString(plg.getColumnIndexOrThrow("ALAMAT")));
 				txtIdgol.setText(": "+plg.getString(plg.getColumnIndexOrThrow("IDGOL")));
 				txtNoMeter.setText(": "+plg.getString(plg.getColumnIndexOrThrow("NO_METER")));
@@ -446,7 +456,7 @@ public class Menu_Bacameter extends Fragment {
 				else
 				{
 					txtKiniLalu.setText(": Kini : - , Lalu : " );
-					txtPakai.setText(": 0");
+					txtPakai.setText(": 0 m3");
 				}
 
                 // selipkan nilai utk mendapatkan stand lama
@@ -487,7 +497,8 @@ public class Menu_Bacameter extends Fragment {
 				if(isread > 0){
 					HitungTarif(m3,plg.getInt(plg.getColumnIndex("RETRI")),
 						plg.getString(plg.getColumnIndex("IDGOL")),db,
-						plg.getInt(plg.getColumnIndexOrThrow("TGK")));
+						plg.getInt(plg.getColumnIndexOrThrow("TGK")),
+							plg.getInt(plg.getColumnIndex("AKTIF")));
 				}
 				
 				bc.setIdlgn(edIdlgn.getText().toString());
@@ -524,7 +535,7 @@ public class Menu_Bacameter extends Fragment {
 		}
 	}
 	
-	private void HitungTarif(double Pakai,int isRetri, String Idgol, Db_Helper db, int Tgk){
+	private void HitungTarif(double Pakai,int isRetri, String Idgol, Db_Helper db, int Tgk, int status){
 		Cursor trf = db.getKomponenTarif(Idgol);
 		Cursor cPemeliharaan = db.getPemeliharaan(edIdlgn.getText().toString());
 		cPemeliharaan.moveToFirst();
@@ -532,7 +543,7 @@ public class Menu_Bacameter extends Fragment {
 		if(trf.moveToFirst()){
 			int Retri = trf.getInt(4);
 			if(isRetri <= 0) Retri = 0;
-			Rek = RekeningHelper.getRpRekening(edIdlgn.getText().toString(), (int)Pakai, Idgol, trf.getInt(0), trf.getInt(1), trf.getInt(2), trf.getInt(3),trf.getInt(4), Retri, Tgk,nPemeliharaan);
+			Rek = RekeningHelper.getRpRekening(edIdlgn.getText().toString(), (int)Pakai, Idgol, trf.getInt(0), trf.getInt(1), trf.getInt(2), trf.getInt(3),trf.getInt(4), Retri, Tgk,nPemeliharaan, status);
 			NumberFormat nf = NumberFormat.getInstance();
 			setUnderlineText("Rp. " + nf.format(Rek.getTotal()),txtTagihan);
 		}

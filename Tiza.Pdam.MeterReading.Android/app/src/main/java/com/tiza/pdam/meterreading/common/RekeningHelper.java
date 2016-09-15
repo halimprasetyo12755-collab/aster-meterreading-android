@@ -9,7 +9,7 @@ import android.database.Cursor;
 public class RekeningHelper {
 
 	public static Rekening getRpRekening(String Idlgn, int nPakai, String idgol,int nTrp1, int nTrp2, int nTrp3,int nTrp4,
-			int nByadm, int nBersih, int Tgk, int nPemeliharaan){
+			int nByadm, int nBersih, int Tgk, int nPemeliharaan, int status){
 		Rekening rek = new Rekening();
 		rek.setIdlgn(Idlgn);
 		int nPakai2,nLevel1,nPakai3,nLevel2,nLevel3,nLevel4=0,nPakai4 = 0;

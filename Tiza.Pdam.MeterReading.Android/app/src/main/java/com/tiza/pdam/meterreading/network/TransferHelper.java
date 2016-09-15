@@ -150,6 +150,32 @@ public class TransferHelper {
 		int JmlMeter = 0;
 		int JmlRumah = 0;
 		int Jml = 1;
+		String deviceName = "Unknown";
+		try{
+			deviceName = di.getDeviceName();
+		}
+		catch (Exception ex){
+			// do nothing
+		}
+
+
+		String deviceImei = "Unknown";
+		try{
+			deviceImei = di.getDeviceImei();
+		}
+		catch (Exception ex){
+			// do nothing
+		}
+
+
+		String devicePhoneNo = "Unknown";
+		try{
+			devicePhoneNo = di.getDevicePhoneNo();
+		}
+		catch (Exception ex){
+			// do nothing
+		}
+
 		if(c != null){
 			boolean Dt = false,Mtr = false ,Rmh = false;;
 			c.moveToFirst();
@@ -161,14 +187,16 @@ public class TransferHelper {
 				String Pm = c.getString(3);
 				String KdCtt = c.getString(4);
 				String TgCtt = c.getString(5);
-				String Coord = c.getString(6);
+				String Koord = c.getString(6);
+				String[] Coord = Koord.split(",");
 				String Koord_x;
 				String Koord_y;
 
-				if(Coord!="" || Coord!=null)
+				if (Coord.length>1)
+
 				{
-					Koord_x = Coord.split(",")[0];
-					Koord_y = Coord.split(",")[1];
+					Koord_x = Coord[0];
+					Koord_y = Coord[1];
 
 				}
 				else
@@ -180,32 +208,7 @@ public class TransferHelper {
 				String KodeRead = DialogHelper.getKodeString(Integer.parseInt(St));
 				String cRbm = c.getString(8);
 				String Stand2 = c.getString(9);
-				String deviceName = "Unknown";
 
-				try{
-					deviceName = di.getDeviceName();
-				}
-				catch (Exception ex){
-					// do nothing
-				}
-
-
-				String deviceImei = "Unknown";
-				try{
-					deviceImei = di.getDeviceImei();
-				}
-				catch (Exception ex){
-					// do nothing
-				}
-
-
-				String devicePhoneNo = "Unknown";
-				try{
-					devicePhoneNo = di.getDevicePhoneNo();
-				}
-				catch (Exception ex){
-					// do nothing
-				}
 
 
 				if(Progress) setPesanDialog("Uploading Data... (" + Idlgn + ")");

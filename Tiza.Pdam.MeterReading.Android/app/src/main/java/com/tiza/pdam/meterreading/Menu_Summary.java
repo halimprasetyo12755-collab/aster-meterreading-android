@@ -194,6 +194,7 @@ public class Menu_Summary extends Fragment {
 			db.open();
 			String Idgol = "";
 			int isRetri = 0;
+			int status = 0;
 			int Tgk = 0;
 			double Pakai = 0;
 			Cursor plg = db.getSingleCustRek(bc.getIdlgn());
@@ -203,6 +204,7 @@ public class Menu_Summary extends Fragment {
 				Idgol = plg.getString(plg.getColumnIndex("IDGOL"));
 				isRetri = plg.getInt(plg.getColumnIndex("RETRI"));
 				Tgk = plg.getInt(plg.getColumnIndex("TGK"));
+				status = plg.getInt(plg.getColumnIndex("AKTIF"));
 				int ST = plg.getInt(plg.getColumnIndex("ST"));
 				
 				Cursor trf = db.getKomponenTarif(Idgol);
@@ -215,7 +217,7 @@ public class Menu_Summary extends Fragment {
 					cPemeliharaan.moveToFirst();
 					int nPemeliharaan = cPemeliharaan.getInt(cPemeliharaan.getColumnIndex("PEMELIHARAAN"));
 					// end boyolali only
-					Rek = RekeningHelper.getRpRekening(bc.getIdlgn(), (int)Pakai, Idgol,trf.getInt(0), trf.getInt(1), trf.getInt(2), trf.getInt(3),trf.getInt(4), Retri, Tgk,nPemeliharaan);
+					Rek = RekeningHelper.getRpRekening(bc.getIdlgn(), (int)Pakai, Idgol,trf.getInt(0), trf.getInt(1), trf.getInt(2), trf.getInt(3),trf.getInt(4), Retri, Tgk,nPemeliharaan, status);
 			        if(prosesSimpan){
 			        	if(setting.getisPrintOtomatis()){
 			        		String RekString = RekeningHelper.getStringRekening(Rek, getActivity());
