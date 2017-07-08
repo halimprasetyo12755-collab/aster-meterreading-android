@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:name="com.google.android.gms.maps.SupportMapFragment"
-    map:cameraTargetLat="-0.4174531"
-    map:cameraTargetLng="116.9916071"
-	map:cameraZoom="15"
+    map:cameraTargetLat="-7.532962"
+    map:cameraTargetLng="110.589953"
+	map:cameraZoom="13"
 />

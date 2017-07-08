@@ -73,7 +73,7 @@ public class Map_Activity extends SherlockFragmentActivity implements android.lo
 		if(c!=null){
 			mMap.setMapType(GoogleMap.MAP_TYPE_NORMAL);
 			
-			mMap.addMarker(new MarkerOptions().position(new LatLng(-0.4174531,116.9916071)).title("PDAM Tirta Mahakam").snippet("Koordinat Referensi")
+			mMap.addMarker(new MarkerOptions().position(new LatLng(-7.532962,110.589953)).title("PDAM Boyolali").snippet("Koordinat Referensi")
 					.icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)));
 			mMap.setOnInfoWindowClickListener(new OnInfoWindowClickListener(){
 

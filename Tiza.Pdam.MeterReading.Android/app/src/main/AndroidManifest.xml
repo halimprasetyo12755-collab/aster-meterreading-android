@@ -36,7 +36,7 @@
 
         <meta-data
             android:name="com.google.android.maps.v2.API_KEY"
-            android:value="AIzaSyAtgkYYX_3APOAOx6IRN8kDqamcIW_ZfE0" />
+            android:value="AIzaSyBE1cNb1GWUNLtTNymOmf0AkPIwHT3o2vM" />
         <activity
             android:name=".Menu_list_blok"
             android:configChanges="orientation"
