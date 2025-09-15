@@ -6,7 +6,7 @@ import org.json.JSONObject;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.os.AsyncTask;
-import android.support.v4.app.Fragment;
+import androidx.fragment.app.Fragment;
 import com.tiza.pdam.meterreading.common.DialogHelper;
 import com.tiza.pdam.meterreading.database.Db_Helper;
 

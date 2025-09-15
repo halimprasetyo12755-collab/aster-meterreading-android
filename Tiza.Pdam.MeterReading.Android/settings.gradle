@@ -1,1 +1,1 @@
-include ':app', ':actionbarsherlock', ':google-play-services_lib', ':librarysliding'
+include ':app', ':librarysliding'

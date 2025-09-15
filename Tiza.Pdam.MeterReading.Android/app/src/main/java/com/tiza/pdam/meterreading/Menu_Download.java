@@ -7,7 +7,7 @@ import com.tiza.pdam.meterreading.database.Db_Helper;
 import com.tiza.pdam.meterreading.network.NetworkHelper;
 import android.app.AlertDialog;
 import android.os.Bundle;
-import android.support.v4.app.Fragment;
+import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.View.OnClickListener;

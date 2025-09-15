@@ -1,16 +1,18 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 17
-    buildToolsVersion "21.1.2"
-
+    compileSdk 33
+    
     defaultConfig {
         applicationId "com.tiza.pdam.meterreading"
-        minSdkVersion 11
-        targetSdkVersion 17
-        //versionCode 12
-        //versionName "1.2.0"
+        minSdkVersion 21
+        targetSdkVersion 33
+        versionCode 18
+        versionName "2.0.0"
+        
+        multiDexEnabled true
     }
+    
     buildTypes {
         release {
             minifyEnabled false
@@ -18,16 +20,41 @@ android {
         }
     }
 
-    packagingOptions {
-        exclude 'META-INF/LICENSE.txt'
-        exclude 'META-INF/NOTICE.txt'
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
     }
+    
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/LICENSE.txt', 'META-INF/NOTICE.txt', 'META-INF/ASL2.0', 'META-INF/LGPL2.1']
+        }
+    }
+    
+    namespace 'com.tiza.pdam.meterreading'
 }
 
 dependencies {
-    compile fileTree(dir: 'libs', include: ['*.jar'])
-    //compile 'com.android.support:appcompat-v7:21.0.3'
-    compile project(':actionbarsherlock')
-    compile project(':google-play-services_lib')
-    compile project(':librarysliding')
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation 'androidx.cursoradapter:cursoradapter:1.0.0'
+    implementation 'androidx.core:core:1.9.0'
+    implementation 'androidx.preference:preference:1.2.0'
+    
+    // Google Play Services
+    implementation 'com.google.android.gms:play-services-maps:18.1.0'
+    implementation 'com.google.android.gms:play-services-location:21.0.1'
+    
+    // Sliding menu replacement
+    implementation 'com.mikepenz:materialdrawer:9.0.1'
+    
+    // HTTP client (replacement for old httpmime)
+    implementation 'com.squareup.okhttp3:okhttp:4.11.0'
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    
+    // Sliding library - now updated for AndroidX
+    implementation project(':librarysliding')
 }

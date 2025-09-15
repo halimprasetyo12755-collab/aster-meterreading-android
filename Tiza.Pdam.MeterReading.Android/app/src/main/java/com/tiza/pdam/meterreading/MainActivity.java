@@ -1,7 +1,9 @@
 package com.tiza.pdam.meterreading;
 
-import com.actionbarsherlock.view.MenuItem;
-import com.jeremyfeinstein.slidingmenu.lib.app.SlidingFragmentActivity;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import android.view.MenuItem;
+// import com.jeremyfeinstein.slidingmenu.lib.app.SlidingFragmentActivity;
 import com.tiza.pdam.meterreading.common.AccountHelper;
 import com.tiza.pdam.meterreading.common.CameraHelper;
 import com.tiza.pdam.meterreading.common.Data_Bacaan;
@@ -16,47 +18,73 @@ import android.content.pm.PackageManager.NameNotFoundException;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Environment;
-import android.support.v4.app.Fragment;
+import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
-public class MainActivity extends SlidingFragmentActivity {
+import com.jeremyfeinstein.slidingmenu.lib.SlidingMenu;
 
-	private Layout_Helper layout_Helper;
-	public Fragment currentFragment;
-	private CameraHelper cam;
-	private SettingHelper settingHelper;
-	private Data_Bacaan bc;
-	private Db_Helper db;
-	private TextView txtBlmBaca,txtSdhBaca,txtSdhTrans,txtTotal;
-	public static String AppVersion ;
+public class MainActivity extends AppCompatActivity {
 
-	@Override
-	public void onCreate(Bundle savedInstanceState) {
-		setTheme(R.style.Theme_Sherlock_Light_DarkActionBar);
-		super.onCreate(savedInstanceState);
-		setContentView(R.layout.frame_main);
+    private Layout_Helper layout_Helper;
+    public Fragment currentFragment;
+    private CameraHelper cam;
+    private SettingHelper settingHelper;
+    private Data_Bacaan bc;
+    private Db_Helper db;
+    private TextView txtBlmBaca, txtSdhBaca, txtSdhTrans, txtTotal;
+    public static String AppVersion;
 
+    private SlidingMenu menu;
 
-		layout_Helper = new Layout_Helper(this);
-		cam = new CameraHelper(this);
-		settingHelper = new SettingHelper(this);
-		bc = new Data_Bacaan(this);
-		layout_Helper.configureSlideMenu();
-		PackageInfo pInfo = null;
-		try {
-			pInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
-		} catch (NameNotFoundException e) {
-			e.printStackTrace();
-		}
-		String version = pInfo.versionName;
+    public SlidingMenu getSlidingMenu() {
+        return menu;
+    }
 
-		AppVersion = version;
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        setTheme(R.style.AppTheme);
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.frame_main);
 
+        // Initialize SlidingMenu
+        menu = new SlidingMenu(this);
+        menu.setMode(SlidingMenu.LEFT);
+        menu.setTouchModeAbove(SlidingMenu.TOUCHMODE_FULLSCREEN);
+        menu.setShadowWidthRes(R.dimen.shadow_width);
+        menu.setShadowDrawable(R.drawable.shadow);
+        menu.setBehindOffsetRes(R.dimen.slidingmenu_offset);
+        menu.setFadeDegree(0.35f);
+        menu.attachToActivity(this, SlidingMenu.SLIDING_CONTENT);
+        menu.setMenu(R.layout.frame_menu);
 
-	}
+        // Set up the initial fragments
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.FrameUtama, new Main_Fragment())
+                .commit();
+
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.FrameMenu, new Menu_Fragment())
+                .commit();
+
+        layout_Helper = new Layout_Helper(this, menu);
+        cam = new CameraHelper(this);
+        settingHelper = new SettingHelper(this);
+        bc = new Data_Bacaan(this);
+        // layout_Helper.configureSlideMenu(); // This is now handled manually
+        PackageInfo pInfo = null;
+        try {
+            pInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
+        } catch (NameNotFoundException e) {
+            e.printStackTrace();
+        }
+        String version = pInfo.versionName;
+
+        AppVersion = version;
+
+    }
 
 //	public View findViewById(LayoutInflater inflater, ViewGroup container,
 //							 Bundle savedInstanceState) {
@@ -75,28 +103,26 @@ public class MainActivity extends SlidingFragmentActivity {
 //
 //
 //	}
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case android.R.id.home:
+                menu.toggle(); // Use the manually controlled SlidingMenu instance
+                return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
 
-	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		switch (item.getItemId()) {
-		case android.R.id.home:
-			getSlidingMenu().toggle();
-			return true;
-		}
-		return super.onOptionsItemSelected(item);
-	}
-	
-	//Kode 1 : Untuk Memanggil List Customer di Menu_Bacameter (Sudah dipindah onActivityResult di Menu Bacameter)
-	//Kode 2 : Untuk Memanggil Menu_Meter dari Menu_Bacameter (Take Picture)
-	//Kode 3 : Untuk Memanggil Menu_Rumah dari Menu_Meter (Take Picture)
-	//Kode 4 : Untuk Memanggil Ulang Camera untuk Foto Meter
-	//Kode 5 : Untuk Memanggil Ulang Camera untuk Foto Rumah
-	//Kode 6 : Untuk Memanggil Pencarian dari menu progress (Sudah dipindah onActivityResult di Menu Progress)
-	//Kode 7 : Menghandle hasil scan barcode (Sudah dipindah onActivityResult di Menu Bacameter)
-	@Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data)
-    {
-		super.onActivityResult(requestCode, resultCode, data);
+    //Kode 1 : Untuk Memanggil List Customer di Menu_Bacameter (Sudah dipindah onActivityResult di Menu Bacameter)
+    //Kode 2 : Untuk Memanggil Menu_Meter dari Menu_Bacameter (Take Picture)
+    //Kode 3 : Untuk Memanggil Menu_Rumah dari Menu_Meter (Take Picture)
+    //Kode 4 : Untuk Memanggil Ulang Camera untuk Foto Meter
+    //Kode 5 : Untuk Memanggil Ulang Camera untuk Foto Rumah
+    //Kode 6 : Untuk Memanggil Pencarian dari menu progress (Sudah dipindah onActivityResult di Menu Progress)
+    //Kode 7 : Menghandle hasil scan barcode (Sudah dipindah onActivityResult di Menu Bacameter)
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
 
 //		switch(requestCode){
 //
